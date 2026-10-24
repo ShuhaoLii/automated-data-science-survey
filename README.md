@@ -569,7 +569,7 @@ Corrections and suggestions are welcome through issues or pull requests. Please 
 ```bibtex
 @article{survey-placeholder,
   title   = {Which Automation Fits Which Data Science Problem? A Unified Survey of Automated Data Science},
-  author  = {Shuhao Li},
+  author  = {Shuhao Li and others},
   journal = {arXiv preprint},
   year    = {2026}
 }
