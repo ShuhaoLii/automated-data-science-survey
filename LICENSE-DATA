@@ -1,0 +1,16 @@
+The data files under data/, the generated docs/data.json, README.md,
+PROTOCOL.md, and the text of the website are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Copyright (c) 2026 Shuhao Li
+
+You are free to share and adapt the material for any purpose, provided that
+you give appropriate credit, provide a link to the license, and indicate if
+changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Bibliographic metadata (titles, authors, venues, identifiers) describes works
+by their respective authors and publishers. No full texts are distributed.
+The code under scripts/ and docs/index.html is licensed separately under the
+MIT License (see LICENSE).

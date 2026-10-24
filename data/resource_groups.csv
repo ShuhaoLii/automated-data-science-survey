@@ -1,0 +1,6 @@
+id,label,citekeys,decisions_evaluated,scoring_basis,families
+automl,OpenML tasks and AutoML benchmarks,vanschoren2014openml;zoller2021benchmark;gijsbers2024amlb;erickson2026tabarena,Model and configuration choice under a fixed target and budget,Held-out metrics and run records,prediction
+anomaly,ADBench,han2022adbench,Detector choice across supervision and perturbation settings,Detection metrics against labels,deviation
+mle,"MLAgentBench, MLE-Dojo, MLE-bench",huang2023mlagentbench;qiang2026mle;chan2025mle,"Code construction, debugging, and experimental iteration","Task evaluators, competition references, and execution traces",prediction
+analysis,"DSBench, DACO, DA-Code, DABstep",jing2025dsbench;wu2024daco;huang2024code;egg2025dabstep,Analysis answers and modeling artifacts,"Answer matching, human-refined references, and submission validity",insight;prediction
+discovery,"InsightBench, DiscoveryBench, BLADE",sahu2025insightbench;majumder2025discoverybench;gu2024blade,Insight and hypothesis discovery,Matching to predefined insights or faceted hypotheses,insight;causality

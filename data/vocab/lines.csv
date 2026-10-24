@@ -1,0 +1,4 @@
+id,name,description,section
+classical,Classical task-specific automation,"Searches a space of algorithms, parameters, pipelines, or architectures fixed before search, under a given target and criterion.",4
+agent,Agent-based automation,"Places a language model inside the search policy to plan, call tools, write programs, and revise them from feedback.",5
+hybrid,Hybrid,Uses a language model inside a classical optimization loop.,8.1

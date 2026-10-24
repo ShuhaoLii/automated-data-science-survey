@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Automation Fits Which Data Science Problem?</title>
+<meta name="description" content="Coded records of a survey of automated data science: seven problem families, classical and agent-based mechanisms, evaluation resources, and reported comparisons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #F3F5F8;
+  --surface-2: #E8ECF1;
+  --ink: #1C2836;
+  --ink-2: #465467;
+  --ink-3: #647184;
+  --rule: #DCE2E9;
+  --rule-2: #B9C3CF;
+  --on-strong: #FFFFFF;
+
+  --f-completion: #E69F00;
+  --f-prediction: #0072B2;
+  --f-deviation: #D55E00;
+  --f-structure: #009E73;
+  --f-causality: #CC79A7;
+  --f-insight: #56B4E9;
+  --f-generation: #BFAE00;
+
+  --seq-1: #E6ECF3; --seq-2: #CBD7E4; --seq-3: #A8BBD0; --seq-4: #7C97B5; --seq-5: #557496; --seq-6: #304F72;
+  --seq-ink-1: var(--ink); --seq-ink-2: var(--ink); --seq-ink-3: var(--ink); --seq-ink-4: var(--ink); --seq-ink-5: #FFFFFF; --seq-ink-6: #FFFFFF;
+
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --tint: 16%;
+  --wrap: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141B24; --surface: #1B2430; --surface-2: #232E3C;
+    --ink: #E6EBF1; --ink-2: #B3BECB; --ink-3: #8E9AA8;
+    --rule: #2C3746; --rule-2: #3E4B5C; --on-strong: #141B24;
+    --f-completion: #C28200; --f-prediction: #0072B2; --f-deviation: #D55E00; --f-structure: #008760;
+    --f-causality: #C0759E; --f-insight: #459ACA; --f-generation: #A09400;
+    --seq-1: #263549; --seq-2: #2F4561; --seq-3: #3A5373; --seq-4: #44627F; --seq-5: #7894B6; --seq-6: #AFC4DB;
+    --seq-ink-1: var(--ink); --seq-ink-2: var(--ink); --seq-ink-3: var(--ink); --seq-ink-4: var(--ink); --seq-ink-5: #141B24; --seq-ink-6: #141B24;
+    --tint: 26%;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141B24; --surface: #1B2430; --surface-2: #232E3C;
+  --ink: #E6EBF1; --ink-2: #B3BECB; --ink-3: #8E9AA8;
+  --rule: #2C3746; --rule-2: #3E4B5C; --on-strong: #141B24;
+  --f-completion: #C28200; --f-prediction: #0072B2; --f-deviation: #D55E00; --f-structure: #008760;
+  --f-causality: #C0759E; --f-insight: #459ACA; --f-generation: #A09400;
+  --seq-1: #263549; --seq-2: #2F4561; --seq-3: #3A5373; --seq-4: #44627F; --seq-5: #7894B6; --seq-6: #AFC4DB;
+  --seq-ink-1: var(--ink); --seq-ink-2: var(--ink); --seq-ink-3: var(--ink); --seq-ink-4: var(--ink); --seq-ink-5: #141B24; --seq-ink-6: #141B24;
+  --tint: 26%;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+button, input, select { font: inherit; color: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ---------- header ---------- */
+.site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+.site-head .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+.brand { font-family: var(--serif); font-weight: 600; font-size: 17px; white-space: nowrap; text-decoration: none; }
+.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { text-decoration: none; color: var(--ink-2); font-size: 14.5px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+.nav a:hover { color: var(--ink); background: var(--surface); }
+
+/* ---------- hero ---------- */
+.hero { padding: 56px 0 24px; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 5.4vw, 64px);
+  line-height: 1.04; letter-spacing: -0.015em; margin: 0; max-width: 15ch;
+  font-variation-settings: "opsz" 72;
+}
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px 56px; align-items: end; }
+.hero-top .lede { margin-top: 0; }
+.lede { font-family: var(--serif); font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 46ch; margin: 20px 0 0; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--rule-2); border-radius: 8px; background: var(--bg);
+  text-decoration: none; font-weight: 500; font-size: 15px; cursor: pointer;
+}
+.btn:hover { background: var(--surface); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.pending { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; color: var(--ink-3); font-size: 15px; }
+
+/* ---------- family explorer ---------- */
+.explorer { display: grid; grid-template-columns: minmax(230px, 300px) 1fr; gap: 0; margin-top: 48px; border-top: 2px solid var(--ink); }
+.picker { list-style: none; margin: 0; padding: 12px 0 0; border-right: 1px solid var(--rule); }
+.picker button {
+  width: 100%; display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 12px;
+  padding: 11px 16px 11px 0; background: none; border: 0; border-bottom: 1px solid var(--rule);
+  text-align: left; cursor: pointer; font-size: 16px; color: var(--ink-2);
+}
+.picker li:last-child button { border-bottom: 0; }
+.picker button:hover { color: var(--ink); }
+.picker button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.picker .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fc) 60%, var(--ink)); }
+.picker button[aria-pressed="true"] .sw { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fc); }
+.picker .n { font-size: 14px; color: var(--ink-3); font-weight: 400; }
+.picker-note { font-size: 13px; color: var(--ink-3); margin: 12px 16px 0 0; }
+
+.stage { padding: 20px 0 8px 36px; min-width: 0; }
+.toy-wrap { overflow-x: auto; }
+table.toy { border-collapse: separate; border-spacing: 0; font-size: 15px; min-width: 420px; width: 100%; max-width: 620px; }
+.toy caption { text-align: left; font-size: 13px; color: var(--ink-3); padding-bottom: 8px; }
+.toy th { font-weight: 600; font-size: 13.5px; color: var(--ink-2); text-align: left; padding: 6px 12px; border-bottom: 1px solid var(--rule-2); white-space: nowrap; }
+.toy td { padding: 7px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; position: relative; }
+.toy td.num, .toy th.num { text-align: right; }
+.toy .hl { background: color-mix(in srgb, var(--fc) var(--tint), var(--bg)); font-weight: 600; }
+.toy .dash { outline: 2px dashed var(--fc); outline-offset: -4px; }
+.toy th.hl { color: var(--ink); }
+.toy tr.newrow td { background: color-mix(in srgb, var(--fc) calc(var(--tint) * 0.6), var(--bg)); }
+.toy tr.sep td { border-bottom: 0; padding: 12px 12px 4px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.toy .grp { display: inline-block; width: 10px; height: 18px; vertical-align: middle; margin-right: 8px; border-radius: 2px; background: var(--fc); }
+.toy .grp.g2 { background: repeating-linear-gradient(135deg, var(--fc) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1.5px var(--fc); }
+.toy .flag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.toy .flag::before { content: ""; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid var(--fc); }
+.toy .muted { color: var(--ink-3); }
+.toy-note { margin: 14px 0 0; max-width: 620px; padding: 12px 14px; border-left: 3px solid var(--fc); background: var(--surface); font-family: var(--serif); font-size: 16px; }
+.toy-note:empty { display: none; }
+.toy-arrow { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.toy-arrow:empty { display: none; }
+.toy-arrow b { font-weight: 600; color: var(--ink); }
+.toy-arrow svg { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .toy .hl, .toy tr.newrow td, .toy-note { animation: settle .35s ease-out; }
+  @keyframes settle { from { background-color: var(--bg); } }
+}
+.theta { margin-top: 24px; max-width: 620px; }
+.theta h2 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+.theta p { margin: 0 0 8px; color: var(--ink-2); }
+.theta dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 14px 0 18px; font-size: 15px; }
+.theta dt { color: var(--ink-3); }
+.theta dd { margin: 0; }
+.split { display: flex; gap: 0; height: 8px; border-radius: 4px; overflow: hidden; max-width: 320px; background: var(--surface-2); margin: 4px 0 6px; }
+.split span { display: block; height: 100%; }
+.split .s-classical { background: var(--ink); }
+.split .s-hybrid { background: var(--ink-3); }
+.split .s-agent { background: var(--rule-2); }
+.split-legend { font-size: 13.5px; color: var(--ink-2); display: flex; gap: 14px; flex-wrap: wrap; }
+.split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+/* ---------- sections ---------- */
+section.block { padding: 72px 0 8px; }
+.block-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 28px; max-width: 760px; }
+.block-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.block-head p { margin: 0; font-family: var(--serif); font-size: 17.5px; line-height: 1.55; color: var(--ink-2); max-width: 64ch; }
+.fine { font-size: 13.5px; color: var(--ink-3); }
+
+/* ---------- coverage matrix ---------- */
+.matrix-wrap { overflow-x: auto; padding-bottom: 6px; }
+table.matrix { border-collapse: separate; border-spacing: 3px; min-width: 860px; width: 100%; font-size: 14px; }
+.matrix th { font-weight: 500; color: var(--ink-2); text-align: center; vertical-align: bottom; padding: 4px 2px; font-size: 12.5px; line-height: 1.25; }
+.matrix th.grp { font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: left; border-bottom: 2px solid var(--ink); padding: 0 0 6px; }
+.matrix th.mid { font-weight: 600; color: var(--ink); font-size: 13px; }
+.matrix th.mid span { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; max-width: 92px; margin: 2px auto 0; }
+.matrix th.row { position: sticky; left: 0; z-index: 1; background: var(--bg); text-align: left; white-space: nowrap; font-size: 14.5px; color: var(--ink); font-weight: 500; padding-right: 12px; vertical-align: middle; }
+.matrix th.row i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--fc); margin-right: 10px; }
+.matrix td { padding: 0; height: 44px; }
+.matrix td.gap { width: 10px; }
+.matrix td.tot { text-align: right; font-weight: 600; padding-right: 4px; color: var(--ink); vertical-align: middle; }
+.cell {
+  width: 100%; height: 100%; min-width: 56px; border: 0; border-radius: 4px; cursor: pointer;
+  font-weight: 600; font-size: 15px; background: var(--seq-1); color: var(--seq-ink-1);
+}
+.cell[data-bin="0"] { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-3); font-weight: 400; cursor: default; }
+.cell[data-bin="1"] { background: var(--seq-1); color: var(--seq-ink-1); }
+.cell[data-bin="2"] { background: var(--seq-2); color: var(--seq-ink-2); }
+.cell[data-bin="3"] { background: var(--seq-3); color: var(--seq-ink-3); }
+.cell[data-bin="4"] { background: var(--seq-4); color: var(--seq-ink-4); }
+.cell[data-bin="5"] { background: var(--seq-5); color: var(--seq-ink-5); }
+.cell[data-bin="6"] { background: var(--seq-6); color: var(--seq-ink-6); }
+.cell:not([data-bin="0"]):hover { box-shadow: 0 0 0 2px var(--ink); }
+.matrix tfoot td { font-size: 13px; color: var(--ink-2); text-align: center; padding-top: 6px; height: auto; }
+.matrix tfoot th { font-size: 13px; text-align: left; color: var(--ink-2); font-weight: 500; }
+.legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
+.ramp { display: inline-flex; align-items: center; gap: 2px; }
+.ramp span { width: 46px; height: 14px; border-radius: 2px; }
+.ramp-labels { display: inline-flex; gap: 2px; }
+.ramp-labels span { width: 46px; text-align: center; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+
+.tip {
+  position: fixed; z-index: 50; pointer-events: none; max-width: 280px;
+  background: var(--ink); color: var(--bg); padding: 8px 10px; border-radius: 6px;
+  font-size: 13.5px; line-height: 1.4; opacity: 0; transition: opacity .08s;
+}
+.tip.on { opacity: 1; }
+.tip b { font-weight: 600; }
+
+/* ---------- mechanisms ---------- */
+.mech-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+.fit-wrap { overflow-x: auto; }
+table.fit { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
+.fit th, .fit td { padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+.fit thead th { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-align: center; vertical-align: bottom; }
+.fit thead tr.groups td { border-bottom: 0; }
+.fit thead tr.groups th { border-bottom: 0; padding-bottom: 0; color: var(--ink); font-size: 13px; }
+.fit thead tr.groups th span { display: block; border-bottom: 2px solid var(--ink); padding-bottom: 5px; }
+.fit th.mname { text-align: left; font-weight: 500; color: var(--ink); }
+.fit th.mname small { color: var(--ink-3); font-weight: 400; margin-right: 8px; font-size: 13px; }
+.fit tbody tr.line th { text-align: left; font-family: var(--serif); font-weight: 500; font-size: 17px; padding-top: 22px; border-bottom: 1px solid var(--rule-2); }
+.fit td { text-align: center; font-size: 17px; line-height: 1; }
+.fit td.cnt { text-align: right; font-size: 14px; color: var(--ink-2); }
+.fit .req::before { content: "\25CF"; }
+.fit .han::before { content: "\25CB"; }
+.attr-defs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.attr-defs h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; color: var(--ink); }
+.attr-defs dl { margin: 0; font-size: 14.5px; }
+.attr-defs dt { font-weight: 600; margin-top: 8px; }
+.attr-defs dd { margin: 2px 0 0; color: var(--ink-2); }
+
+/* ---------- papers ---------- */
+.controls { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 16px; background: var(--surface); border-radius: 10px; }
+.roles { display: flex; flex-wrap: wrap; gap: 6px; }
+.roles button {
+  border: 1px solid var(--rule-2); background: var(--bg); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 14.5px; color: var(--ink-2);
+}
+.roles button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.roles button .c { opacity: .75; margin-left: 4px; }
+.filters { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+.filters label { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.filters input[type="search"], .filters select {
+  height: 40px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--bg); padding: 0 10px; min-width: 0; width: 100%;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 14px; color: var(--ink-2); }
+.checks label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.result-line { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin: 22px 0 6px; }
+.result-line p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.result-line p b { color: var(--ink); }
+.linkish { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-2); cursor: pointer; color: var(--ink-2); font-size: 14.5px; }
+ol.papers { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-2); }
+.paper { display: grid; grid-template-columns: 4px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.paper .bar { background: var(--fc, var(--rule-2)); border-radius: 2px; }
+.paper-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.paper-name { font-weight: 700; font-size: 16.5px; }
+.paper-pub { color: var(--ink-3); font-size: 14px; }
+.paper-code { font-size: 14px; color: var(--ink-2); }
+.paper-title { font-family: var(--serif); font-size: 16.5px; line-height: 1.4; margin: 3px 0 0; display: block; max-width: 72ch; }
+a.paper-title:hover { text-decoration-color: currentColor; }
+.paper-sum { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; max-width: 76ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0 0; }
+.tags li { font-size: 12.5px; border: 1px solid var(--rule); border-radius: 4px; padding: 2px 8px; color: var(--ink-2); background: var(--bg); }
+.tags li.fam { border-color: transparent; background: color-mix(in srgb, var(--fc) var(--tint), var(--bg)); color: var(--ink); }
+.tags li.new { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.tags li.fam.sec { background: transparent; border: 1px dashed color-mix(in srgb, var(--fc) 70%, var(--ink)); }
+.empty { padding: 32px 0; color: var(--ink-2); }
+.more { margin: 18px 0 0; }
+
+/* ---------- evidence ---------- */
+.ev { border-top: 1px solid var(--rule-2); }
+.ev-row.cont { border-top: 0; }
+.ev-row { display: grid; grid-template-columns: 190px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.ev-row .fam { display: flex; gap: 10px; align-items: baseline; font-weight: 600; }
+.ev-row .fam i { width: 10px; height: 10px; border-radius: 50%; background: var(--fc); flex: none; transform: translateY(1px); }
+.ev-row .k { display: none; font-size: 12.5px; color: var(--ink-3); margin-bottom: 2px; }
+.ev-row .val { font-weight: 600; }
+.ev-row .note { color: var(--ink-2); font-size: 14px; margin-top: 4px; }
+.ev-head { display: grid; grid-template-columns: 190px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; font-size: 13px; color: var(--ink-3); padding: 0 0 8px; }
+.op { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; margin-top: 56px; align-items: start; }
+.op h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0 0 10px; line-height: 1.25; }
+.op p { color: var(--ink-2); font-family: var(--serif); font-size: 17px; margin: 0 0 10px; }
+.chart > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart .grid line { stroke: var(--rule); stroke-width: 1; }
+.chart .axis text { fill: var(--ink-3); font-size: 12px; font-family: var(--sans); }
+.chart .axis-title { fill: var(--ink-2); font-size: 12.5px; font-family: var(--sans); }
+.chart .pt { stroke: var(--ink); stroke-width: 2; }
+.chart .pt.full { fill: var(--ink); }
+.chart .pt.hollow { fill: var(--bg); }
+.chart .lbl { fill: var(--ink); font-size: 13px; font-family: var(--sans); font-weight: 500; }
+.chart .hit { fill: transparent; cursor: default; }
+.chart-legend { display: flex; gap: 18px; font-size: 13.5px; color: var(--ink-2); margin: 0 0 8px; }
+.chart-legend svg { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 6px; }
+details.tableview { margin-top: 10px; font-size: 14px; }
+details.tableview summary { cursor: pointer; color: var(--ink-2); }
+details.tableview table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+details.tableview td, details.tableview th { border-bottom: 1px solid var(--rule); padding: 5px 8px; text-align: left; }
+details.tableview td.n { text-align: right; }
+
+/* ---------- resources and surveys ---------- */
+.groups { border-top: 1px solid var(--rule-2); }
+.group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.group h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.group p { margin: 0 0 4px; color: var(--ink-2); font-size: 14.5px; }
+.group ul { list-style: none; padding: 0; margin: 0; }
+.group li { padding: 0 0 10px; }
+.group li a, .group li span.t { font-weight: 600; }
+.group li .s { display: block; font-size: 14.5px; color: var(--ink-2); }
+.fams-inline { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.fams-inline span { font-size: 12.5px; padding: 2px 8px; border-radius: 4px; background: color-mix(in srgb, var(--fc) var(--tint), var(--bg)); }
+.svtable-wrap { overflow-x: auto; }
+table.sv { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14.5px; }
+.sv th, .sv td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.sv thead th { font-size: 13px; color: var(--ink-2); font-weight: 600; border-bottom: 2px solid var(--ink); }
+.sv tr.this td { font-weight: 600; border-top: 2px solid var(--ink); }
+.sv .yes { font-weight: 600; }
+
+/* ---------- data ---------- */
+.data-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.files { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-2); }
+.files li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.files a { font-weight: 600; }
+.files span { display: block; font-size: 14.5px; color: var(--ink-2); }
+pre.bib { background: var(--surface); padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0 0 10px; }
+.site-foot { margin-top: 88px; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-3); }
+.site-foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.status { padding: 40px 0; color: var(--ink-2); }
+.explorer > *, .op > *, .group > *, .data-grid > *, .ev-row > * { min-width: 0; }
+.toy-wrap, .matrix-wrap, .fit-wrap, .svtable-wrap { position: relative; }
+
+@media (max-width: 960px) {
+  .hero-top { grid-template-columns: 1fr; }
+  .hero-top .lede { margin-top: 4px; }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .filters label.q { grid-column: 1 / -1; }
+  .ev-row, .ev-head { grid-template-columns: 1fr 1fr; }
+  .ev-head { display: none; }
+  .ev-row .k { display: block; }
+  .ev-row .fam { grid-column: 1 / -1; }
+  .op { grid-template-columns: 1fr; gap: 16px; }
+  .attr-defs { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 760px) {
+  .explorer { grid-template-columns: 1fr; }
+  .picker { border-right: 0; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; }
+  .picker button { width: auto; grid-template-columns: 12px auto auto; gap: 8px; padding: 7px 12px; border: 1px solid var(--rule-2); border-radius: 999px; font-size: 14.5px; }
+  .picker li:last-child button { border-bottom: 1px solid var(--rule-2); }
+  .picker button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .picker button[aria-pressed="true"] .sw { box-shadow: none; }
+  .stage { padding: 20px 0 0; }
+  table.toy { min-width: 0; font-size: 14px; }
+  .toy th, .toy td { padding-left: 7px; padding-right: 7px; }
+  .group { grid-template-columns: 1fr; gap: 10px; }
+  .data-grid { grid-template-columns: 1fr; }
+  .ev-row { grid-template-columns: 1fr; gap: 8px; }
+  .brand { font-size: 15px; }
+  .site-head .wrap { gap: 12px; }
+}
+@media (max-width: 420px) {
+  .filters { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">Automated data science survey</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#coverage">Coverage</a>
+      <a href="#mechanisms">Mechanisms</a>
+      <a href="#papers">Papers</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#resources">Benchmarks</a>
+      <a href="#surveys">Surveys</a>
+      <a href="#data">Data</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-top">
+        <h1 id="title">Which automation fits which data science problem?</h1>
+        <div>
+          <p class="lede">A survey of classical and agent-based automation, organized by what a task estimates. Pick a problem family to see its target on one small table.</p>
+          <div class="hero-links" id="hero-links"></div>
+        </div>
+      </div>
+
+      <div class="explorer" id="families">
+        <ul class="picker" id="picker" aria-label="Problem families"></ul>
+        <div class="stage">
+          <p class="toy-arrow" id="toy-arrow"></p>
+          <div class="toy-wrap"><table class="toy" id="toy"></table></div>
+          <p class="toy-note" id="toy-note" aria-live="polite"></p>
+          <div class="theta" id="theta"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="app"><p class="status" id="status">Loading the records.</p></div>
+  </div>
+</main>
+
+<footer class="site-foot"><div class="wrap" id="foot"></div></footer>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<noscript><div class="wrap"><p>This page needs JavaScript to show the records. The same data is available as CSV files in the repository.</p></div></noscript>
+
+<script>
+"use strict";
+const FAMILY_ORDER = ["completion", "prediction", "deviation", "structure", "causality", "insight", "generation"];
+const ROLE_LABEL = { method: "Methods", survey: "Surveys", resource: "Benchmarks", background: "Background", excluded: "Excluded" };
+const LINE_LABEL = { classical: "Classical", agent: "Agent", hybrid: "Hybrid" };
+const S = { data: null, fam: {}, mech: {}, byKey: {}, f: { role: "method", q: "", family: "", line: "", mechanism: "", cited: false, added: false, sort: "year" }, shown: 60, current: "completion" };
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const fc = id => `--fc: var(--f-${id})`;
+const split = v => (v || "").split(";").map(x => x.trim()).filter(Boolean);
+const PARTICLES = new Set(["de", "van", "von", "der", "den", "da", "di", "du", "le", "la", "del"]);
+function lastName(full) {
+  const t = full.split(" ");
+  let i = t.length - 1;
+  while (i > 0 && PARTICLES.has(t[i - 1].toLowerCase())) i--;
+  return t.slice(i).join(" ");
+}
+function firstAuthor(p) {
+  const a = split(p.authors).filter(x => x !== "et al.");
+  if (!a.length) return "";
+  const more = (p.authors || "").includes("et al.");
+  if (a.length === 2 && !more) return `${lastName(a[0])} and ${lastName(a[1])}`;
+  return a.length > 1 || more ? `${lastName(a[0])} et al.` : lastName(a[0]);
+}
+function repoFile(path) {
+  const r = S.data.meta.repo_url || "";
+  return r ? `${r.replace(/\/$/, "")}/blob/main/${path}` : path;
+}
+
+/* ------------------------------------------------ toy table */
+const BASE = [
+  ["01", "t1", 12, 7, "α"], ["02", "t2", 11, 8, "α"], ["03", "t3", 15, 9, "β"],
+  ["04", "t4", 14, 7, "β"], ["05", "t5", 13, 6, "α"],
+];
+const COLS = ["ID", "Date", "Value-A", "Value-B", "Category"];
+const NUM = [false, false, true, true, false];
+// Each view returns rows of cells: { v, cls } plus optional extra rows, header classes, a note, and an arrow line.
+const VIEWS = {
+  completion: () => {
+    const miss = { "1,2": 11, "3,3": 7, "4,4": "α" };
+    return {
+      caption: "Observed table with three missing entries. The system fills the specified positions.",
+      rows: BASE.map((r, i) => r.map((v, j) => miss[`${i},${j}`] !== undefined ? { v: miss[`${i},${j}`], cls: "hl dash", sr: "filled value" } : { v })),
+      note: "Output: values for the masked positions only. Evaluation hides observed entries and compares the filled values with them.",
+    };
+  },
+  prediction: () => ({
+    caption: "Five observed rows and one unobserved sample at t6.",
+    rows: BASE.map(r => r.map(v => ({ v }))),
+    extra: [{ cls: "newrow", cells: [{ v: "06" }, { v: "t6" }, { v: "?", cls: "hl dash", sr: "target to predict" }, { v: "?", cls: "hl dash", sr: "target to predict" }, { v: "α" }] }],
+    note: "Output: the target values of a sample that has not been observed. Evaluation uses held-out targets under a fixed split.",
+  }),
+  deviation: () => ({
+    caption: "Row 03 departs from the pattern of the other rows.",
+    rows: BASE.map((r, i) => r.map((v, j) => {
+      if (i === 2 && j === 2) return { v: 55, cls: "hl", sr: "deviating value" };
+      if (i === 2 && j === 3) return { v: 28, cls: "hl", sr: "deviating value" };
+      if (i === 2 && j === 4) return { v, flag: "Deviates" };
+      return { v };
+    })),
+    note: "Output: which observations, or which shifts in the distribution, depart from a reference pattern.",
+  }),
+  structure: () => {
+    const g = ["1", "1", "2", "2", "1"];
+    return {
+      caption: "Rows grouped by similarity. No label says which group is correct.",
+      cols: [...COLS, "Group"],
+      rows: BASE.map((r, i) => [...r.map(v => ({ v })), { v: `Group ${g[i]}`, grp: g[i] }]),
+      note: "Output: a grouping, a low-dimensional representation, or a frequent pattern. Quality depends on the criterion chosen to judge it.",
+    };
+  },
+  causality: () => ({
+    caption: "The question is how intervening on Value-A changes Value-B.",
+    head: { 2: "hl", 3: "hl" },
+    arrow: true,
+    rows: BASE.map(r => r.map((v, j) => j === 2 ? { v, cls: "hl" } : j === 3 ? { v, cls: "hl dash" } : { v })),
+    note: "Output: a causal effect, an influence relation, or a decomposition of contributions to an outcome. Identification assumptions must be stated.",
+  }),
+  insight: () => ({
+    caption: "Rows of category β are highlighted for the finding below.",
+    rows: BASE.map(r => r.map(v => ({ v, cls: r[4] === "β" ? "hl" : "" }))),
+    note: "Finding: Value-A is higher in category β (mean 14.5) than in category α (mean 12.0). Output: a human-readable characterization of the data, checked for correctness and judged for value.",
+  }),
+  generation: () => ({
+    caption: "Three new rows that correspond to no observed position.",
+    rows: BASE.map(r => r.map(v => ({ v, cls: "muted" }))),
+    extra: [
+      { sep: "Generated samples" },
+      { cls: "newrow", cells: [{ v: "G1" }, { v: "ta" }, { v: 11 }, { v: 7 }, { v: "α" }] },
+      { cls: "newrow", cells: [{ v: "G2" }, { v: "tb" }, { v: 12 }, { v: 8 }, { v: "α" }] },
+      { cls: "newrow", cells: [{ v: "G3" }, { v: "tc" }, { v: 15 }, { v: 9 }, { v: "β" }] },
+    ],
+    note: "Output: new samples. Fidelity, downstream utility, and privacy are separate criteria, and a composite score does not establish privacy.",
+  }),
+};
+
+function renderToy(id) {
+  const view = VIEWS[id]();
+  const cols = view.cols || COLS;
+  const table = $("toy");
+  table.setAttribute("style", fc(id));
+  const head = cols.map((c, j) => `<th scope="col" class="${NUM[j] ? "num " : ""}${(view.head || {})[j] || ""}">${esc(c)}</th>`).join("");
+  const cell = (c, j) => {
+    if (c.grp) return `<td><span class="grp ${c.grp === "2" ? "g2" : ""}" aria-hidden="true"></span>${esc(c.v)}</td>`;
+    if (c.flag) return `<td>${esc(c.v)} <span class="flag">${esc(c.flag)}</span></td>`;
+    const sr = c.sr ? `<span class="sr-only"> (${esc(c.sr)})</span>` : "";
+    return `<td class="${NUM[j] ? "num " : ""}${c.cls || ""}">${esc(c.v)}${sr}</td>`;
+  };
+  let body = view.rows.map(r => `<tr>${r.map(cell).join("")}</tr>`).join("");
+  for (const x of view.extra || []) {
+    if (x.sep) body += `<tr class="sep"><td colspan="${cols.length}">${esc(x.sep)}</td></tr>`;
+    else body += `<tr class="${x.cls || ""}">${x.cells.map(cell).join("")}</tr>`;
+  }
+  table.innerHTML = `<caption>${esc(view.caption)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
+  const arrow = $("toy-arrow");
+  arrow.setAttribute("style", fc(id));
+  arrow.innerHTML = view.arrow
+    ? `<b>do(Value-A)</b><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><path d="M1 6h38" stroke="var(--fc)" stroke-width="2"/><path d="M36 1l7 5-7 5" fill="none" stroke="var(--fc)" stroke-width="2"/></svg><b>Value-B</b><span class="sr-only">Intervention on Value-A and its effect on Value-B</span>`
+    : "";
+  const note = $("toy-note");
+  note.setAttribute("style", fc(id));
+  note.textContent = view.note;
+}
+
+/* ------------------------------------------------ families */
+function methodCounts(fid) {
+  const ms = S.data.papers.filter(p => p.role === "method" && p.status === "included" && p.family === fid);
+  const by = { classical: 0, hybrid: 0, agent: 0 };
+  ms.forEach(p => { by[p.line] = (by[p.line] || 0) + 1; });
+  return { total: ms.length, by };
+}
+function renderPicker() {
+  $("picker").innerHTML = FAMILY_ORDER.map(id => {
+    const f = S.fam[id];
+    const n = methodCounts(id).total;
+    return `<li><button type="button" data-fam="${id}" style="${fc(id)}" aria-pressed="${id === S.current}"><span class="sw" aria-hidden="true"></span><span>${esc(f.name)}</span><span class="n" aria-label="${n} method papers">${n}</span></button></li>`;
+  }).join("");
+  $("picker").querySelectorAll("button").forEach(b => b.addEventListener("click", () => selectFamily(b.dataset.fam)));
+}
+function selectFamily(id) {
+  S.current = id;
+  $("picker").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fam === id)));
+  renderToy(id);
+  const f = S.fam[id];
+  const c = methodCounts(id);
+  const pct = k => c.total ? (100 * c.by[k] / c.total) : 0;
+  const parts = [`${c.by.classical} classical`];
+  if (c.by.hybrid) parts.push(`${c.by.hybrid} hybrid`);
+  parts.push(`${c.by.agent} agent-based`);
+  $("theta").innerHTML = `
+    <h2>θ is ${esc(f.theta)}.</h2>
+    <dl>
+      <dt>Evaluation basis</dt><dd>${esc(f.evaluation_basis)}</dd>
+      <dt>Assessed</dt><dd>${esc(f.assessed_quantities)}</dd>
+      <dt>Main check</dt><dd>${esc(f.validation_requirement)}</dd>
+      <dt>Selection feedback</dt><dd>${esc(f.selection_feedback)}</dd>
+    </dl>
+    <p><b>${c.total}</b> method ${c.total === 1 ? "paper has" : "papers have"} this as primary family: ${parts.join(", ")}.</p>
+    <div class="split" role="img" aria-label="${esc(parts.join(", "))}">
+      <span class="s-classical" style="width:${pct("classical")}%"></span><span class="s-hybrid" style="width:${pct("hybrid")}%"></span><span class="s-agent" style="width:${pct("agent")}%"></span>
+    </div>
+    <div class="split-legend"><span><i style="background:var(--ink)"></i>Classical</span>${c.by.hybrid ? '<span><i style="background:var(--ink-3)"></i>Hybrid</span>' : ""}<span><i style="background:var(--rule-2)"></i>Agent-based</span></div>
+    <p style="margin-top:18px"><button class="btn" type="button" id="see-fam">List the ${c.total} ${esc(f.name.toLowerCase())} ${c.total === 1 ? "paper" : "papers"}</button></p><p class="fine">Defined in Section ${esc(f.section)} of the survey.</p>`;
+  $("see-fam").addEventListener("click", () => { setFilters({ role: "method", family: id, mechanism: "", line: "" }); jump("papers"); });
+}
+
+/* ------------------------------------------------ coverage */
+function bin(n) { return n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : n <= 9 ? 4 : n <= 14 ? 5 : 6; }
+function renderCoverage() {
+  const M = S.data.mechanisms;
+  const cl = M.filter(m => m.line === "classical"), ag = M.filter(m => m.line === "agent");
+  const methods = S.data.papers.filter(p => p.role === "method" && p.status === "included");
+  const count = (f, m) => methods.filter(p => p.family === f && p.mechanism === m).length;
+  const head1 = `<tr><td></td><th class="grp" colspan="${cl.length}" scope="colgroup">Classical task-specific automation</th><td class="gap"></td><th class="grp" colspan="${ag.length}" scope="colgroup">Agent-based automation</th><td></td></tr>`;
+  const mh = m => `<th class="mid" scope="col">${esc(m.id)}<span>${esc(m.short)}</span></th>`;
+  const head2 = `<tr><td></td>${cl.map(mh).join("")}<td class="gap"></td>${ag.map(mh).join("")}<th class="mid" scope="col">Total</th></tr>`;
+  const rows = FAMILY_ORDER.map(f => {
+    const cells = ms => ms.map(m => {
+      const n = count(f, m.id);
+      const label = `${S.fam[f].name}, ${m.id} ${m.name}: ${n} ${n === 1 ? "paper" : "papers"}`;
+      return `<td><button class="cell" type="button" data-bin="${bin(n)}" data-f="${f}" data-m="${m.id}" data-n="${n}" aria-label="${esc(label)}" ${n ? "" : 'tabindex="-1" aria-disabled="true"'}>${n || "·"}</button></td>`;
+    }).join("");
+    const tot = methods.filter(p => p.family === f).length;
+    return `<tr style="${fc(f)}"><th class="row" scope="row"><i aria-hidden="true"></i>${esc(S.fam[f].name)}</th>${cells(cl)}<td class="gap"></td>${cells(ag)}<td class="tot">${tot}</td></tr>`;
+  }).join("");
+  const colTot = ms => ms.map(m => `<td>${methods.filter(p => p.mechanism === m.id).length}</td>`).join("");
+  const foot = `<tr><th scope="row">All families</th>${colTot(cl)}<td class="gap"></td>${colTot(ag)}<td class="tot">${methods.length}</td></tr>`;
+  const hybrid = methods.filter(p => p.line === "hybrid");
+  const unassigned = methods.filter(p => !p.mechanism);
+  const notes = [];
+  if (hybrid.length) notes.push(`${hybrid.map(p => esc(p.name)).join(", ")} ${hybrid.length === 1 ? "is a hybrid" : "are hybrids"} of classical optimization and a language model and ${hybrid.length === 1 ? "is" : "are"} counted under ${esc(hybrid[0].mechanism)}.`);
+  const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+  if (unassigned.length) notes.push(`${words[unassigned.length] || unassigned.length} visual analytics ${unassigned.length === 1 ? "tool has" : "tools have"} no mechanism in this scheme and ${unassigned.length === 1 ? "appears" : "appear"} only in the totals.`);
+  const ramp = [1, 2, 3, 4, 5, 6].map(i => `<span style="background:var(--seq-${i})"></span>`).join("");
+  return `
+  <section class="block" id="coverage" aria-labelledby="cov-h">
+    <div class="block-head">
+      <h2 id="cov-h">Where each line has been applied</h2>
+      <p>Method papers by primary problem family and primary mechanism. Classical automation reaches every family; agent work concentrates on prediction and on description and insight, and the reviewed corpus has none for structure discovery or generation. Select a cell to list its papers.</p>
+    </div>
+    <div class="matrix-wrap"><table class="matrix"><thead>${head1}${head2}</thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
+    <div class="legend-row">
+      <span>Papers per cell</span>
+      <span><span class="ramp" aria-hidden="true">${ramp}</span><br><span class="ramp-labels" aria-hidden="true"><span>1</span><span>2</span><span>3 to 4</span><span>5 to 9</span><span>10 to 14</span><span>15+</span></span></span>
+    </div>
+    <p class="fine" style="max-width:80ch">${notes.join(" ")} Counts describe the reviewed corpus, not the size of each research area.</p>
+  </section>`;
+}
+function wireCoverage() {
+  document.querySelectorAll(".cell").forEach(b => {
+    const n = +b.dataset.n;
+    if (n) b.addEventListener("click", () => { setFilters({ role: "method", family: b.dataset.f, mechanism: b.dataset.m, line: "" }); jump("papers"); });
+    const show = e => {
+      const f = S.fam[b.dataset.f], m = S.mech[b.dataset.m];
+      tip(`<b>${esc(f.name)}</b><br>${esc(m.id)} ${esc(m.name)}<br>${n} ${n === 1 ? "paper" : "papers"}${n ? ". Select to list." : ""}`, b);
+    };
+    b.addEventListener("mouseenter", show);
+    b.addEventListener("focus", show);
+    b.addEventListener("mouseleave", hideTip);
+    b.addEventListener("blur", hideTip);
+  });
+}
+function tip(html, el) {
+  const t = $("tip");
+  t.innerHTML = html;
+  t.classList.add("on");
+  const r = el.getBoundingClientRect();
+  const w = t.offsetWidth, h = t.offsetHeight;
+  let x = r.left + r.width / 2 - w / 2;
+  x = Math.max(8, Math.min(window.innerWidth - w - 8, x));
+  let y = r.top - h - 8;
+  if (y < 64) y = r.bottom + 8;
+  t.style.left = x + "px";
+  t.style.top = y + "px";
+}
+function hideTip() { $("tip").classList.remove("on"); }
+
+/* ------------------------------------------------ mechanisms */
+function renderMechanisms() {
+  const A = S.data.attributes;
+  const groups = [["feedback", "Feedback"], ["specification", "Specification"], ["data regime", "Data regime"]];
+  const methods = S.data.papers.filter(p => p.role === "method" && p.status === "included");
+  const gHead = groups.map(([g, label]) => `<th colspan="${A.filter(a => a.group === g).length}" scope="colgroup"><span>${label}</span></th>`).join("");
+  const aHead = A.map(a => `<th scope="col" title="${esc(a.name)}"><abbr title="${esc(a.name)}">${esc(a.abbr)}</abbr></th>`).join("");
+  const sym = v => v === "R" ? '<span class="req" aria-label="must be favorable"></span>' : v === "H" ? '<span class="han" aria-label="handled when unfavorable"></span>' : '<span class="sr-only">no requirement</span>';
+  const rows = ["classical", "agent"].map(line => {
+    const ms = S.data.mechanisms.filter(m => m.line === line);
+    return `<tr class="line"><th colspan="${A.length + 2}" scope="rowgroup">${line === "classical" ? "Classical task-specific automation" : "Agent-based automation"}</th></tr>` +
+      ms.map(m => `<tr><th class="mname" scope="row"><small>${esc(m.id)}</small>${esc(m.name)}</th>${A.map(a => `<td>${sym(m[a.id])}</td>`).join("")}<td class="cnt">${methods.filter(p => p.mechanism === m.id).length}</td></tr>`).join("");
+  }).join("");
+  const defs = groups.map(([g, label]) => `<div><h3>${label}</h3><dl>${A.filter(a => a.group === g).map(a => `<dt>${esc(a.name)} (${esc(a.abbr)})</dt><dd>${esc(a.definition)}</dd>`).join("")}</dl></div>`).join("");
+  return `
+  <section class="block" id="mechanisms" aria-labelledby="mech-h">
+    <div class="block-head">
+      <h2 id="mech-h">Mechanisms and the task conditions they need</h2>
+      <p>Classical mechanisms require a closed space and a specified target. Agent mechanisms are built to handle open spaces and ambiguous requirements. Almost every mechanism in both lines requires verifiable feedback.</p>
+    </div>
+    <div class="fit-wrap"><table class="fit">
+      <thead><tr class="groups"><td></td>${gHead}<td></td></tr><tr><th scope="col" style="text-align:left">Mechanism</th>${aHead}<th scope="col" style="text-align:right">Papers</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <p class="fine" style="margin-top:12px"><span aria-hidden="true">● </span>the attribute must be favorable for the mechanism to work. <span aria-hidden="true">○ </span>the mechanism is designed to handle the attribute when it is unfavorable. Table 5 of the survey.</p>
+    <div class="attr-defs">${defs}</div>
+  </section>`;
+}
+
+/* ------------------------------------------------ papers */
+function renderPapersShell() {
+  const P = S.data.papers;
+  const counts = {
+    method: P.filter(p => p.role === "method" && p.status === "included").length,
+    survey: P.filter(p => p.role === "survey" && p.status === "included").length,
+    resource: P.filter(p => p.role === "resource").length,
+    background: P.filter(p => p.role === "background").length,
+    excluded: P.filter(p => p.status === "excluded").length,
+  };
+  const roles = Object.keys(ROLE_LABEL).map(r => `<button type="button" data-role="${r}" aria-pressed="false">${ROLE_LABEL[r]}<span class="c">${counts[r]}</span></button>`).join("");
+  const famOpts = FAMILY_ORDER.map(f => `<option value="${f}">${esc(S.fam[f].name)}</option>`).join("");
+  const mechOpts = ["classical", "agent"].map(l => `<optgroup label="${l === "classical" ? "Classical" : "Agent-based"}">${S.data.mechanisms.filter(m => m.line === l).map(m => `<option value="${m.id}">${esc(m.id)} ${esc(m.short)}</option>`).join("")}</optgroup>`).join("");
+  return `
+  <section class="block" id="papers" aria-labelledby="pap-h">
+    <div class="block-head">
+      <h2 id="pap-h">Papers</h2>
+      <p>Every record coded for the survey, with a one-sentence summary for methods, surveys, and benchmarks. Family filters use the primary family, so counts match the coverage table.</p>
+    </div>
+    <div class="controls" role="search">
+      <div class="roles" role="group" aria-label="Record type">${roles}</div>
+      <div class="filters">
+        <label class="q">Search<input type="search" id="f-q" placeholder="Name, title, author, or summary" autocomplete="off"></label>
+        <label>Primary family<select id="f-family"><option value="">All families</option>${famOpts}</select></label>
+        <label>Line<select id="f-line"><option value="">Both lines</option><option value="classical">Classical</option><option value="agent">Agent-based</option><option value="hybrid">Hybrid</option></select></label>
+        <label>Mechanism<select id="f-mechanism"><option value="">All mechanisms</option>${mechOpts}</select></label>
+        <label>Sort<select id="f-sort"><option value="year">Newest first</option><option value="old">Oldest first</option><option value="name">Name</option></select></label>
+      </div>
+      <div class="checks"><label><input type="checkbox" id="f-cited"> Cited in the survey text</label><label><input type="checkbox" id="f-new"> Added after the survey</label></div>
+    </div>
+    <div class="result-line"><p id="result-count"></p><button type="button" class="linkish" id="f-clear">Clear filters</button></div>
+    <ol class="papers" id="paper-list"></ol>
+    <div class="more" id="more"></div>
+  </section>`;
+}
+function wirePapers() {
+  document.querySelectorAll(".roles button").forEach(b => b.addEventListener("click", () => setFilters({ role: b.dataset.role })));
+  $("f-q").addEventListener("input", e => setFilters({ q: e.target.value }, false));
+  ["family", "line", "mechanism", "sort"].forEach(k => $("f-" + k).addEventListener("change", e => setFilters({ [k]: e.target.value })));
+  $("f-cited").addEventListener("change", e => setFilters({ cited: e.target.checked }));
+  $("f-new").addEventListener("change", e => setFilters({ added: e.target.checked }));
+  $("f-clear").addEventListener("click", () => { $("f-q").value = ""; setFilters({ q: "", family: "", line: "", mechanism: "", cited: false, added: false }); });
+}
+function setFilters(patch, syncInputs = true) {
+  Object.assign(S.f, patch);
+  S.shown = 60;
+  if (syncInputs) {
+    $("f-q").value = S.f.q;
+    $("f-family").value = S.f.family;
+    $("f-line").value = S.f.line;
+    $("f-mechanism").value = S.f.mechanism;
+    $("f-sort").value = S.f.sort;
+    $("f-cited").checked = S.f.cited;
+    $("f-new").checked = !!S.f.added;
+  }
+  document.querySelectorAll(".roles button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === S.f.role)));
+  const methodish = S.f.role === "method" || S.f.role === "excluded";
+  $("f-line").disabled = !methodish;
+  $("f-mechanism").disabled = !methodish;
+  renderPaperList();
+  writeUrl();
+}
+function matches(p) {
+  const f = S.f;
+  if (f.role === "excluded") { if (p.status !== "excluded") return false; }
+  else if (p.role !== f.role || p.status !== "included") return false;
+  if (f.family && p.family !== f.family) return false;
+  if ((f.role === "method" || f.role === "excluded") && f.line && p.line !== f.line) return false;
+  if ((f.role === "method" || f.role === "excluded") && f.mechanism && p.mechanism !== f.mechanism) return false;
+  if (f.cited && p.in_paper !== "yes") return false;
+  if (f.added && (!p.added || p.added === "survey")) return false;
+  if (f.q) {
+    const hay = [p.name, p.title, p.authors, p.summary, p.citekey, p.venue].join(" ").toLowerCase();
+    if (!f.q.toLowerCase().split(/\s+/).filter(Boolean).every(t => hay.includes(t))) return false;
+  }
+  return true;
+}
+function paperItem(p) {
+  const mech = p.mechanism ? S.mech[p.mechanism] : null;
+  const tags = [];
+  if (p.family) tags.push(`<li class="fam" style="${fc(p.family)}">${esc(S.fam[p.family].name)}</li>`);
+  split(p.family_secondary).forEach(f => tags.push(`<li class="fam sec" style="${fc(f)}" title="Secondary family">${esc(S.fam[f].name)}</li>`));
+  if (p.line) tags.push(`<li>${esc(LINE_LABEL[p.line])}</li>`);
+  if (mech) tags.push(`<li>${esc(mech.id)} ${esc(mech.short)}</li>`);
+  if (p.modality) tags.push(`<li>${esc((S.data.modalities.find(m => m.id === p.modality) || {}).name || p.modality)}</li>`);
+  if (p.status === "excluded") {
+    const ex = S.data.exclusions.find(e => e.code === p.exclusion);
+    tags.push(`<li>Excluded: ${esc(p.exclusion)} ${esc(ex ? ex.reason.toLowerCase() : "")}</li>`);
+  }
+  if (p.added && p.added !== "survey") tags.push(`<li class="new">Added after the survey, ${esc(p.added)}</li>`);
+  if (p.paper_sections) tags.push(`<li title="Sections of the survey that cite this record">Cited in ${esc(split(p.paper_sections).filter(s => s.includes(".")).slice(0, 4).join(", ") || split(p.paper_sections).join(", "))}</li>`);
+  const title = p.link ? `<a class="paper-title" href="${esc(p.link)}" rel="noopener">${esc(p.title)}</a>` : `<span class="paper-title">${esc(p.title)}</span>`;
+  const code = p.code ? `<a class="paper-code" href="${esc(p.code)}" rel="noopener">Code</a>` : "";
+  const who = [firstAuthor(p), [p.venue, p.year].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  return `<li class="paper" style="${p.family ? fc(p.family) : ""}"><span class="bar" aria-hidden="true"></span><div>
+    <div class="paper-head">${p.name ? `<span class="paper-name">${esc(p.name)}</span>` : ""}<span class="paper-pub">${esc(who)}</span>${code}</div>
+    ${title}
+    ${p.summary ? `<p class="paper-sum">${esc(p.summary)}</p>` : ""}
+    <ul class="tags">${tags.join("")}</ul></div></li>`;
+}
+function renderPaperList() {
+  let list = S.data.papers.filter(matches);
+  const total = S.data.papers.filter(p => S.f.role === "excluded" ? p.status === "excluded" : p.role === S.f.role && p.status === "included").length;
+  const by = S.f.sort;
+  list.sort((a, b) => by === "name" ? (a.name || a.title).localeCompare(b.name || b.title)
+    : by === "old" ? (a.year || "").localeCompare(b.year || "") || (a.name || "").localeCompare(b.name || "")
+    : (b.year || "").localeCompare(a.year || "") || (a.name || "").localeCompare(b.name || ""));
+  const noun = { method: "method papers", survey: "surveys", resource: "benchmarks and evaluation resources", background: "background references", excluded: "excluded candidates" }[S.f.role];
+  const desc = [];
+  if (S.f.family) desc.push(S.fam[S.f.family].name.toLowerCase());
+  if (S.f.mechanism) desc.push(`${S.f.mechanism} ${S.mech[S.f.mechanism].short.toLowerCase()}`);
+  if (S.f.line) desc.push(LINE_LABEL[S.f.line].toLowerCase());
+  $("result-count").innerHTML = `Showing <b>${list.length}</b> of ${total} ${noun}${desc.length ? ` (${esc(desc.join(", "))})` : ""}.`;
+  $("paper-list").innerHTML = list.length ? list.slice(0, S.shown).map(paperItem).join("") : `<li class="empty">No records match these filters. Clear a filter or search for a different term.</li>`;
+  $("more").innerHTML = list.length > S.shown ? `<button class="btn" type="button" id="more-btn">Show ${Math.min(60, list.length - S.shown)} more</button>` : "";
+  if ($("more-btn")) $("more-btn").addEventListener("click", () => { S.shown += 60; renderPaperList(); });
+}
+function writeUrl() {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(S.f)) {
+    if (k === "role" && v === "method") continue;
+    if (k === "sort" && v === "year") continue;
+    if (v) q.set(k, v === true ? "1" : v);
+  }
+  const s = q.toString();
+  history.replaceState(null, "", s ? `?${s}${location.hash}` : location.pathname + location.hash);
+}
+function readUrl() {
+  const q = new URLSearchParams(location.search);
+  const p = {};
+  for (const k of ["role", "q", "family", "line", "mechanism", "sort"]) if (q.get(k)) p[k] = q.get(k);
+  if (q.get("cited")) p.cited = true;
+  if (q.get("added")) p.added = true;
+  return p;
+}
+function jump(id) {
+  const el = $(id);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+
+/* ------------------------------------------------ evidence */
+function renderEvidence() {
+  const R = S.data.results;
+  const main = R.filter(r => r.result_type !== "operating point");
+  const rows = main.map((r, i) => {
+    const first = i === 0 || main[i - 1].family !== r.family;
+    const src = S.byKey[r.source];
+    const comp = r.comparator ? `${esc(r.method)} versus ${esc(r.comparator)}` : esc(r.method);
+    const val = r.comparator_value ? `${esc(r.method_value)} versus ${esc(r.comparator_value)}` : esc(r.method_value);
+    const cite = src ? (src.link ? `<a href="${esc(src.link)}" rel="noopener">${esc(firstAuthor(src))} ${esc(src.year)}</a>` : `${esc(firstAuthor(src))} ${esc(src.year)}`) : "";
+    return `<div class="ev-row" style="${fc(r.family)}">
+      <div class="fam">${first ? `<i aria-hidden="true"></i>${esc(S.fam[r.family].name)}` : `<span class="sr-only">${esc(S.fam[r.family].name)}</span>`}</div>
+      <div><span class="k">Comparison and setting</span>${comp}. ${esc(r.setting)}.${r.budget && r.budget !== "Not reported" ? ` Budget ${esc(r.budget.charAt(0).toLowerCase() + r.budget.slice(1))}.` : ""} <span class="fine">${cite}</span></div>
+      <div><span class="k">Reported result</span><span class="val">${val}</span><div class="note">${esc(r.metric)}, ${esc(r.direction)} is better${r.note ? `. ${esc(r.note)}` : ""}</div></div>
+      <div><span class="k">Evaluation level</span>${esc(r.evaluation_level)}${r.cross_line === "yes" ? '<div class="note"><b>Compares the two lines directly.</b></div>' : ""}</div>
+    </div>`;
+  }).join("");
+  return `
+  <section class="block" id="evidence" aria-labelledby="ev-h">
+    <div class="block-head">
+      <h2 id="ev-h">What the comparisons show</h2>
+      <p>One representative comparison per family, each in its original setting. Only the prediction entry compares the two lines directly, and its budgets are not matched. Rows are not comparable with each other and do not form a ranking.</p>
+    </div>
+    <div class="ev-head" aria-hidden="true"><span>Family</span><span>Comparison and setting</span><span>Reported result</span><span>Evaluation level</span></div>
+    <div class="ev">${rows}</div>
+    ${renderOperatingPoints()}
+  </section>`;
+}
+function renderOperatingPoints() {
+  const pts = S.data.results.filter(r => r.result_type === "operating point").map(r => ({
+    name: r.method, hours: (r.budget.match(/\d+/) || [""])[0], q: parseFloat(r.method_value), cost: parseFloat(r.cost_usd), r,
+  }));
+  if (!pts.length) return "";
+  const src = S.byKey[pts[0].r.source];
+  const W = 540, H = 330, m = { l: 70, r: 24, t: 20, b: 50 };
+  const xMax = 70, yMax = 50;
+  const x = v => m.l + (v / xMax) * (W - m.l - m.r);
+  const y = v => H - m.b - (v / yMax) * (H - m.t - m.b);
+  const gx = [0, 10, 20, 30, 40, 50, 60, 70], gy = [0, 10, 20, 30, 40, 50];
+  const grid = gy.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/>`).join("");
+  const xa = gx.map(v => `<text x="${x(v)}" y="${H - m.b + 18}" text-anchor="middle">${v}</text>`).join("");
+  const ya = gy.map(v => `<text x="${m.l - 10}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("");
+  const place = { "AIDE|24": [10, 14], "MARS|4": [10, -6], "AIRA-dojo|24": [10, 18], "MARS|24": [-10, -12, "end"] };
+  const marks = pts.map((p, i) => {
+    const [dx, dy, anchor] = place[`${p.name}|${p.hours}`] || [10, -8];
+    const label = `${p.name}, ${p.hours} h`;
+    return `<g class="pt-g" data-i="${i}" tabindex="0" role="img" aria-label="${esc(label)}: medal rate ${p.q}%, mean API cost ${p.cost} USD">
+      <circle class="hit" cx="${x(p.cost)}" cy="${y(p.q)}" r="16"/>
+      <circle class="pt ${p.hours === "24" ? "full" : "hollow"}" cx="${x(p.cost)}" cy="${y(p.q)}" r="6"/>
+      <text class="lbl" x="${x(p.cost) + dx}" y="${y(p.q) + dy}" text-anchor="${anchor || "start"}">${esc(label)}</text></g>`;
+  }).join("");
+  const table = pts.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.hours)} hours</td><td class="n">${p.q}%</td><td class="n">${p.cost}</td></tr>`).join("");
+  return `
+  <div class="op">
+    <div>
+      <h3>Quality and cost can rank systems differently</h3>
+      <p>In the MARS study, all systems were rerun with the same backbone in one environment, and medal rates and API costs are means over three runs. A common time limit does not imply a common inference cost: each configuration is an operating point, not a position in a single ranking.</p>
+      <p class="fine">Source: ${src && src.link ? `<a href="${esc(src.link)}" rel="noopener">${esc(firstAuthor(src))} ${esc(src.year)}</a>` : esc(firstAuthor(src) + " " + (src ? src.year : ""))}, as reported in Section 6.2 of the survey.</p>
+    </div>
+    <figure class="chart" style="margin:0">
+      <div class="chart-legend"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/></svg>24-hour limit</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/></svg>4-hour limit</span></div>
+      <svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Medal rate against mean API cost for four configurations">
+        <g class="grid">${grid}</g>
+        <g class="axis">${xa}${ya}</g>
+        <text class="axis-title" x="${(W + m.l - m.r) / 2}" y="${H - 8}" text-anchor="middle">Mean API cost per competition (USD)</text>
+        <text class="axis-title" transform="translate(16 ${(H - m.b + m.t) / 2}) rotate(-90)" text-anchor="middle">Medal rate</text>
+        ${marks}
+      </svg>
+      <details class="tableview"><summary>Show as a table</summary><table><thead><tr><th>System</th><th>Time limit</th><th>Medal rate</th><th>API cost (USD)</th></tr></thead><tbody>${table}</tbody></table></details>
+    </figure>
+  </div>`;
+}
+function wireChart() {
+  const pts = S.data.results.filter(r => r.result_type === "operating point");
+  document.querySelectorAll(".pt-g").forEach(g => {
+    const r = pts[+g.dataset.i];
+    const show = () => tip(`<b>${esc(r.method)}</b>, ${esc(r.budget.toLowerCase())}<br>Medal rate ${esc(r.method_value)}<br>Mean API cost ${esc(r.cost_usd)} USD${r.note ? `<br>${esc(r.note)}` : ""}`, g.querySelector(".pt"));
+    g.addEventListener("mouseenter", show); g.addEventListener("focus", show);
+    g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip);
+  });
+}
+
+/* ------------------------------------------------ resources and surveys */
+function refLink(p, text) {
+  return p.link ? `<a href="${esc(p.link)}" rel="noopener">${esc(text)}</a>` : `<span class="t">${esc(text)}</span>`;
+}
+function renderResources() {
+  const used = new Set();
+  const groups = S.data.resource_groups.map(g => {
+    const items = split(g.citekeys).map(k => { used.add(k); const p = S.byKey[k]; return `<li>${refLink(p, `${p.name} (${p.year})`)}<span class="s">${esc(p.summary)}</span></li>`; }).join("");
+    const fams = split(g.families).map(f => `<span style="${fc(f)}">${esc(S.fam[f].name)}</span>`).join("");
+    return `<div class="group"><div><h3>${esc(g.label)}</h3><p>Evaluates ${esc(g.decisions_evaluated.charAt(0).toLowerCase() + g.decisions_evaluated.slice(1))}.</p><p>Scored by ${esc(g.scoring_basis.charAt(0).toLowerCase() + g.scoring_basis.slice(1))}.</p><div class="fams-inline">${fams}</div></div><ul>${items}</ul></div>`;
+  }).join("");
+  const rest = S.data.papers.filter(p => p.role === "resource" && !used.has(p.citekey)).sort((a, b) => a.year.localeCompare(b.year));
+  const restHtml = rest.length ? `<div class="group"><div><h3>Other evaluation resources</h3><p>Benchmarks, platforms, and judging protocols discussed in Section 7.</p></div><ul>${rest.map(p => `<li>${refLink(p, `${p.name} (${p.year})`)}<span class="s">${esc(p.summary)}</span></li>`).join("")}</ul></div>` : "";
+  return `
+  <section class="block" id="resources" aria-labelledby="res-h">
+    <div class="block-head">
+      <h2 id="res-h">Benchmarks, grouped by the decisions they evaluate</h2>
+      <p>A benchmark fixes what counts as a good answer. Classical benchmarks score configuration choices under a fixed target and budget; agent benchmarks also score code, analysis answers, and discovered hypotheses.</p>
+    </div>
+    <div class="groups">${groups}${restHtml}</div>
+  </section>`;
+}
+function renderSurveys() {
+  const inTable = new Set();
+  const rows = S.data.survey_table.map(r => {
+    const keys = split(r.citekeys);
+    keys.forEach(k => inTable.add(k));
+    const parts = split(r.label);
+    const label = keys.length ? keys.map((k, i) => refLink(S.byKey[k], parts[i] || `${firstAuthor(S.byKey[k])} ${S.byKey[k].year}`)).join("; ") : esc(r.label);
+    const yes = v => v === "Yes" || v === "All seven" || v === "Both" ? `<span class="yes">${esc(v)}</span>` : esc(v);
+    return `<tr class="${keys.length ? "" : "this"}"><td>${label}</td><td>${esc(r.organizing_axis)}</td><td>${yes(r.problem_families)}</td><td>${yes(r.method_lines)}</td><td>${yes(r.result_level_synthesis)}</td></tr>`;
+  }).join("");
+  const others = S.data.papers.filter(p => p.role === "survey" && p.status === "included" && !inTable.has(p.citekey)).sort((a, b) => a.year.localeCompare(b.year));
+  return `
+  <section class="block" id="surveys" aria-labelledby="sv-h">
+    <div class="block-head">
+      <h2 id="sv-h">How this survey relates to earlier ones</h2>
+      <p>Earlier surveys organize the field by workflow stage, system design, or autonomy level. None compares the two lines at the level of reported results across problem families.</p>
+    </div>
+    <div class="svtable-wrap"><table class="sv"><thead><tr><th scope="col">Survey</th><th scope="col">Organizing axis</th><th scope="col">Problem families</th><th scope="col">Method lines</th><th scope="col">Result-level synthesis</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="fine" style="margin-top:10px;max-width:80ch">Result-level synthesis means that reported performance is compared across methods or systems. Not used means that problem families are not the organizing axis; it does not mean that the tasks are absent. Table 1 of the survey.</p>
+    ${others.length ? `<p class="fine" style="margin-top:14px">Other surveys in the corpus: ${others.map(p => refLink(p, `${firstAuthor(p)} ${p.year}`)).join(", ")}. Browse all under <button class="linkish" type="button" id="see-surveys">Papers, Surveys</button>.</p>` : ""}
+  </section>`;
+}
+
+/* ------------------------------------------------ data and citation */
+function renderData() {
+  const m = S.data.meta;
+  const authors = (m.authors && m.authors.length) ? m.authors.join(" and ") : "Authors to be announced";
+  const bib = `@article{survey,\n  title   = {${m.title} ${m.subtitle || ""}},\n  author  = {${authors}},\n  journal = {arXiv preprint${m.arxiv_id ? " arXiv:" + m.arxiv_id : ""}},\n  year    = {${(m.data_snapshot || "").slice(0, 4)}}\n}`;
+  const files = [
+    ["data/papers.csv", "All records with role, status, metadata, line, mechanism, families, modality, and summary"],
+    ["data/results.csv", "Result records from Section 6 with setting, budget, cost, and evaluation level"],
+    ["data/survey_table.csv", "Table 1, related surveys"],
+    ["data/resource_groups.csv", "Table 6, evaluation resources"],
+    ["data/vocab/mechanisms.csv", "Mechanisms with the attribute fit of Table 5"],
+    ["data/references.bib", "BibTeX entries for every record, with identifiers"],
+    ["PROTOCOL.md", "Scope, screening codes, coding rules, and field reference"],
+  ];
+  return `
+  <section class="block" id="data" aria-labelledby="data-h">
+    <div class="block-head">
+      <h2 id="data-h">Data and citation</h2>
+      <p>The tables behind this page are plain CSV files under CC BY 4.0. Corrections are welcome as issues or pull requests against the CSV files.</p>
+    </div>
+    <div class="data-grid">
+      <ul class="files">${files.map(([f, d]) => `<li><a href="${esc(repoFile(f))}">${esc(f)}</a><span>${esc(d)}</span></li>`).join("")}<li><a href="data.json">data.json</a><span>Everything on this page in one file</span></li></ul>
+      <div>
+        <pre class="bib" id="bib">${esc(bib)}</pre>
+        <button class="btn" type="button" id="copy-bib">Copy BibTeX</button>
+        <p class="fine" style="margin-top:14px">Data version ${esc(m.version)}, ${esc(m.data_snapshot)}. ${m.literature_cutoff ? `The survey covers literature through ${esc(m.literature_cutoff)}. Records added after that are marked in the list.` : "Literature cutoff to be announced."}</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ------------------------------------------------ boot */
+async function boot() {
+  let data;
+  try {
+    const res = await fetch("data.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (e) {
+    $("status").textContent = "The records could not be loaded. Open this page through a web server, for example python -m http.server in the docs folder, or visit the published site.";
+    return;
+  }
+  S.data = data;
+  data.families.forEach(f => { S.fam[f.id] = f; });
+  data.mechanisms.forEach(m => { S.mech[m.id] = m; });
+  data.papers.forEach(p => { S.byKey[p.citekey] = p; });
+
+  const m = data.meta;
+  $("hero-links").innerHTML = [
+    m.paper_url ? `<a class="btn primary" href="${esc(m.paper_url)}" rel="noopener">Read the paper</a>` : "",
+    `<a class="btn${m.paper_url ? "" : " primary"}" href="#papers">Browse ${data.stats.methods} method papers</a>`,
+    m.repo_url ? `<a class="btn" href="${esc(m.repo_url)}" rel="noopener">Data on GitHub</a>` : "",
+    m.paper_url ? "" : `<span class="pending">Paper link coming soon</span>`,
+  ].join("");
+
+  renderPicker();
+  selectFamily(S.current);
+  $("app").innerHTML = renderCoverage() + renderMechanisms() + renderPapersShell() + renderEvidence() + renderResources() + renderSurveys() + renderData();
+  wireCoverage();
+  wirePapers();
+  wireChart();
+  const sv = $("see-surveys");
+  if (sv) sv.addEventListener("click", () => { setFilters({ role: "survey", family: "", line: "", mechanism: "" }); jump("papers"); });
+  $("copy-bib").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("bib").textContent); $("copy-bib").textContent = "Copied"; }
+    catch (e) { $("copy-bib").textContent = "Select the text above to copy"; }
+    setTimeout(() => { $("copy-bib").textContent = "Copy BibTeX"; }, 2000);
+  });
+  setFilters(readUrl());
+  $("foot").innerHTML = `<span>${esc(m.title)}</span><span>Data ${esc(m.version)}, ${esc(m.data_snapshot)}</span><span>Data CC BY 4.0, code MIT</span>${m.repo_url ? `<a href="${esc(m.repo_url)}/issues" rel="noopener">Report a correction</a>` : ""}`;
+  window.addEventListener("scroll", hideTip, { passive: true });
+}
+boot();
+</script>
+</body>
+</html>

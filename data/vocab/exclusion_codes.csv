@@ -1,0 +1,10 @@
+code,reason
+E1,No automation or insufficient automation
+E2,No explicit data science task
+E3,System demonstration without a method contribution
+E4,Duplicate version of the same study
+E5,Full text unavailable
+E6,Adjacent field excluded by scope
+E7,Preprint below the quality threshold
+E8,Earlier than the coverage start of its line
+E9,Contribution specific to vision or natural language modeling

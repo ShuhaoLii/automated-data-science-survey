@@ -1,0 +1,11 @@
+# Never commit full texts, private notes, or the private bibliography
+*.pdf
+*.xlsx
+ref.bib
+notes/
+private/
+
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/

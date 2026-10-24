@@ -1,0 +1,11 @@
+id,line,name,short,ver,sup,cost,clo,amb,dep,sta
+4.1,classical,Algorithm selection and hyperparameter optimization,Algorithm selection and HPO,R,R,R,R,R,,
+4.2,classical,Pipeline and structured search,Pipeline search,R,R,R,R,R,,
+4.3,classical,Meta-learning and experience transfer,Meta-learning and transfer,H,H,H,R,R,R,R
+4.4,classical,"Surrogate modeling, early stopping, and multi-fidelity evaluation",Surrogates and multi-fidelity,R,,H,R,R,,
+4.5,classical,Neural architecture search,Neural architecture search,R,R,R,R,R,H,
+5.1,agent,Planning and search strategies,Planning and search,R,,R,H,H,,
+5.2,agent,Tool augmentation and program synthesis,Tools and program synthesis,R,,,H,H,H,
+5.3,agent,"Feedback, validation, and iterative improvement",Feedback and iterative repair,R,R,R,,H,,
+5.4,agent,"Memory, retrieval, and experience reuse",Memory and experience reuse,,,H,,H,R,R
+5.5,agent,Learning and self-evolution,Learning and self-evolution,R,R,R,H,,,R

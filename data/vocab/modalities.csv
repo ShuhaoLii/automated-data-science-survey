@@ -1,0 +1,8 @@
+id,name
+tabular,Tabular
+time_series,Time series
+graph,Graph
+image,Image
+text,Text
+multimodal,Multimodal
+any,Not restricted

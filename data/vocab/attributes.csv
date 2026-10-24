@@ -1,0 +1,8 @@
+id,abbr,name,group,definition
+ver,Ver,Objective verifiability,feedback,"Whether quality is checked against observable references, indirect proxies, or human judgment."
+sup,Sup,Supervision availability,feedback,"Which labels or self-supervised targets are accessible during training, selection, and final evaluation."
+cost,Cost,Evaluation cost,feedback,"The resources needed to evaluate one candidate under given data, hardware, and fidelity."
+clo,Clo,Search-space closedness,specification,"Whether the admissible space is prespecified, a bounded extension of it, or open-ended program construction."
+amb,Amb,Requirement ambiguity,specification,"Whether the target is formally given, derived from a business description, or an open analytical intent."
+dep,Dep,Data dependence,data regime,"Temporal, grouped, spatial, or graph relations in the data."
+sta,Sta,Distributional stability,data regime,"Whether the evaluated distribution is static, drifting, or shifting abruptly."
