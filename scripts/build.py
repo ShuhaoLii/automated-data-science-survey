@@ -185,7 +185,7 @@ def item(p):
     tail = f" [[paper]]({link})" if link else ""
     if p.get("code"):
         tail += f" [[code]]({p['code']})"
-    new = f" Added {p['added'][:7]}." if p.get("added", "survey") != "survey" else ""
+    new = f" 🆕 Added {p['added'][:7]}." if p.get("added", "survey") != "survey" else ""
     return f"- {head}*{title}*, {md_escape(short_venue(p))}.{tail}{new}"
 
 
@@ -228,16 +228,16 @@ def readme(d, st):
     w(f"Resources for the survey *{title} {cfg.get('subtitle', '')}*.".replace("  ", " "))
     w("")
     links = []
-    links.append(f"[Paper]({cfg['paper_url']})" if cfg.get("paper_url") else "Paper (link to be added)")
-    links.append(f"[Website]({cfg['site_url']})")
-    links += ["[Data](data/)", "[Protocol](PROTOCOL.md)", "[Citation](#citation)"]
+    links.append(f"📄 [Paper]({cfg['paper_url']})" if cfg.get("paper_url") else "📄 Paper (link to be added)")
+    links.append(f"🌐 [Website]({cfg['site_url']})")
+    links += ["🗂️ [Data](data/)", "📋 [Protocol](PROTOCOL.md)", "📝 [Citation](#-citation)"]
     w(" · ".join(links))
     w("")
     cutoff = cfg.get("literature_cutoff")
     cov = f"The survey covers literature through {cutoff}." if cutoff else "Literature cutoff to be announced."
     w(f"Data version {cfg['version']} ({cfg['data_snapshot']}). {cov} The repository keeps adding work after the cutoff; such records carry their date in the `added` column and are marked below.")
     w("")
-    w("## Overview")
+    w("## 🧭 Overview")
     w("")
     w("The survey organizes automated data science by **what a task estimates**. Seven problem families are defined by the estimation target θ. "
       "Two methodological lines are compared through a shared formalization of candidate space, search policy, and budget: "
@@ -266,7 +266,7 @@ def readme(d, st):
       "Counts use the primary family of each paper. Totals include papers without an assigned mechanism.")
     w("")
 
-    w("## Problem families")
+    w("## 🧩 Problem families")
     w("")
     w("| Family | Estimation target θ | Evaluation basis | Section |")
     w("|---|---|---|---|")
@@ -274,7 +274,7 @@ def readme(d, st):
         x = fams[f]
         w(f"| [{x['name']}](#{anchor(x['name'])}) | {md_escape(x['theta'][:1].upper() + x['theta'][1:])} | {md_escape(x['evaluation_basis'])} | {x['section']} |")
     w("")
-    w("## Mechanisms")
+    w("## ⚙️ Mechanisms")
     w("")
     w("| Classical task-specific automation | Agent-based automation |")
     w("|---|---|")
@@ -284,7 +284,7 @@ def readme(d, st):
         w(f"| {a['id']} {a['name']} | {b['id']} {b['name']} |")
     w("")
 
-    w("## Methods")
+    w("## 📚 Methods")
     w("")
     w("Papers are listed under their primary problem family, then by line and mechanism. "
       "Excluded candidates and their exclusion codes are kept in [data/papers.csv](data/papers.csv).")
@@ -315,7 +315,7 @@ def readme(d, st):
             w("No method paper in the reviewed corpus has this primary family.")
             w("")
 
-    w("## Evaluation resources")
+    w("## 🧪 Evaluation resources")
     w("")
     w("Grouped by the decisions they evaluate (Table 6 of the survey).")
     w("")
@@ -336,7 +336,7 @@ def readme(d, st):
             w(item(p))
         w("")
 
-    w("## Related surveys")
+    w("## 📖 Related surveys")
     w("")
     w("| Survey | Organizing axis | Problem families | Method lines | Result-level synthesis |")
     w("|---|---|---|---|---|")
@@ -364,7 +364,7 @@ def readme(d, st):
             w(item(p))
         w("")
 
-    w("## Reported comparisons")
+    w("## 📊 Reported comparisons")
     w("")
     w("Representative within-family comparisons from Section 6.2 and Table 4. Each row keeps the original setting; "
       "rows are not comparable with each other and are not a leaderboard.")
@@ -383,7 +383,7 @@ def readme(d, st):
         w(f"| {fams[r['family']]['name']} | {md_escape(comp)} ({ref}). {md_escape(setting)} | {md_escape(res)} | {md_escape(r['evaluation_level'])} |")
     w("")
 
-    w("## Background references")
+    w("## 🏛️ Background references")
     w("")
     w("Works that define the estimation targets and validation requirements of each family (Section 3).")
     w("")
@@ -401,7 +401,7 @@ def readme(d, st):
         w("</details>")
         w("")
 
-    w("## Data")
+    w("## 🗂️ Data")
     w("")
     w("| File | Contents |")
     w("|---|---|")
@@ -421,7 +421,7 @@ def readme(d, st):
     w("")
     w("Corrections and suggestions are welcome through issues or pull requests. Please edit the CSV files, not the generated outputs.")
     w("")
-    w("## Citation")
+    w("## 📝 Citation")
     w("")
     authors = " and ".join(cfg.get("authors") or ["AUTHORS"])
     w("```bibtex")
@@ -433,7 +433,7 @@ def readme(d, st):
     w("}")
     w("```")
     w("")
-    w("## License")
+    w("## ⚖️ License")
     w("")
     w("Data and documentation: [CC BY 4.0](LICENSE-DATA). Code: [MIT](LICENSE). Paper metadata belongs to the cited works; no full texts are distributed.")
     w("")

@@ -2,11 +2,11 @@
 
 Resources for the survey *Which Automation Fits Which Data Science Problem? A Unified Survey of Automated Data Science*.
 
-Paper (link to be added) · [Website](https://shuhaolii.github.io/automated-data-science-survey/) · [Data](data/) · [Protocol](PROTOCOL.md) · [Citation](#citation)
+📄 Paper (link to be added) · 🌐 [Website](https://shuhaolii.github.io/automated-data-science-survey/) · 🗂️ [Data](data/) · 📋 [Protocol](PROTOCOL.md) · 📝 [Citation](#-citation)
 
 Data version 0.1.0 (2026-10-24). The survey covers literature through October 2026. The repository keeps adding work after the cutoff; such records carry their date in the `added` column and are marked below.
 
-## Overview
+## 🧭 Overview
 
 The survey organizes automated data science by **what a task estimates**. Seven problem families are defined by the estimation target θ. Two methodological lines are compared through a shared formalization of candidate space, search policy, and budget: classical task-specific automation (five mechanisms, Section 4) and agent-based automation (five mechanisms, Section 5). The central hypothesis is that the relative value of the two lines depends on objective verifiability and search-space closedness, with five further task attributes as moderators.
 
@@ -26,7 +26,7 @@ This repository holds the coded records behind the survey: **110** method papers
 
 Columns: 4.1 Algorithm selection and HPO; 4.2 Pipeline search; 4.3 Meta-learning and transfer; 4.4 Surrogates and multi-fidelity; 4.5 Neural architecture search; 5.1 Planning and search; 5.2 Tools and program synthesis; 5.3 Feedback and iterative repair; 5.4 Memory and experience reuse; 5.5 Learning and self-evolution. Counts use the primary family of each paper. Totals include papers without an assigned mechanism.
 
-## Problem families
+## 🧩 Problem families
 
 | Family | Estimation target θ | Evaluation basis | Section |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Columns: 4.1 Algorithm selection and HPO; 4.2 Pipeline search; 4.3 Meta-learning
 | [Description and insight](#description-and-insight) | A human-readable characterization of the data | Numerical checks, reference findings, task proxies, and human judgments | 3.7 |
 | [Generation](#generation) | A new sample that corresponds to no observed position | Statistical comparisons, downstream task tests, and privacy assessments | 3.8 |
 
-## Mechanisms
+## ⚙️ Mechanisms
 
 | Classical task-specific automation | Agent-based automation |
 |---|---|
@@ -48,7 +48,7 @@ Columns: 4.1 Algorithm selection and HPO; 4.2 Pipeline search; 4.3 Meta-learning
 | 4.4 Surrogate modeling, early stopping, and multi-fidelity evaluation | 5.4 Memory, retrieval, and experience reuse |
 | 4.5 Neural architecture search | 5.5 Learning and self-evolution |
 
-## Methods
+## 📚 Methods
 
 Papers are listed under their primary problem family, then by line and mechanism. Excluded candidates and their exclusion codes are kept in [data/papers.csv](data/papers.csv).
 
@@ -306,7 +306,7 @@ Papers are listed under their primary problem family, then by line and mechanism
 
 - **STNG**, *A novel and fully automated platform for synthetic tabular data generation and validation*, Scientific Reports 2024. [[paper]](https://doi.org/10.1038/s41598-024-73608-0)
 
-## Evaluation resources
+## 🧪 Evaluation resources
 
 Grouped by the decisions they evaluate (Table 6 of the survey).
 
@@ -350,7 +350,7 @@ Grouped by the decisions they evaluate (Table 6 of the survey).
 - **DSAgentBench**, *DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?*, arXiv 2026. [[paper]](https://arxiv.org/abs/2608.10366) [[code]](https://github.com/vis-nlp/DSAgentBench)
 - **AgenticDataBench**, *AgenticDataBench: A Comprehensive Benchmark for Data Agents*, arXiv 2026. [[paper]](https://arxiv.org/abs/2607.01647) [[code]](https://github.com/AgenticDataBench/AgenticDataBench)
 
-## Related surveys
+## 📖 Related surveys
 
 | Survey | Organizing axis | Problem families | Method lines | Result-level synthesis |
 |---|---|---|---|---|
@@ -376,7 +376,7 @@ Other surveys in the corpus:
 - **Testini et al.**, *Measuring data science automation: A survey of evaluation tools for AI assistants and agents*, arXiv 2025. [[paper]](https://arxiv.org/abs/2506.08800)
 - **Kesarwani and Tripathi**, *Large Language Model-Based Data Science Agents: A Comprehensive Survey of Architectures, Workflow Automation, and Emerging Research Challenges*, Journal of Scientific Innovation and Advanced Research (JSIAR) 2026. [[paper]](https://jsiar.com/JSIAR-A-26-04600.html)
 
-## Reported comparisons
+## 📊 Reported comparisons
 
 Representative within-family comparisons from Section 6.2 and Table 4. Each row keeps the original setting; rows are not comparable with each other and are not a leaderboard.
 
@@ -398,7 +398,7 @@ Representative within-family comparisons from Section 6.2 and Table 4. Each row 
 | Prediction | MARS ([Chen et al. 2026](https://arxiv.org/abs/2602.02660)). Mixed-modality benchmark; Gemini-2.5-Pro; mean of three runs; budget: 24 hours per competition | medal rate: 43.1% (higher is better); API cost 60.5 USD | Final task quality and API cost |
 | Prediction | MARS ([Chen et al. 2026](https://arxiv.org/abs/2602.02660)). Mixed-modality benchmark; Gemini-2.5-Pro; mean of three runs; budget: 4 hours per competition | medal rate: 28.4% (higher is better); API cost 9.6 USD | Final task quality and API cost |
 
-## Background references
+## 🏛️ Background references
 
 Works that define the estimation targets and validation requirements of each family (Section 3).
 
@@ -545,7 +545,7 @@ Works that define the estimation targets and validation requirements of each fam
 
 </details>
 
-## Data
+## 🗂️ Data
 
 | File | Contents |
 |---|---|
@@ -564,7 +564,7 @@ python scripts/build.py
 
 Corrections and suggestions are welcome through issues or pull requests. Please edit the CSV files, not the generated outputs.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @article{survey-placeholder,
@@ -575,6 +575,6 @@ Corrections and suggestions are welcome through issues or pull requests. Please 
 }
 ```
 
-## License
+## ⚖️ License
 
 Data and documentation: [CC BY 4.0](LICENSE-DATA). Code: [MIT](LICENSE). Paper metadata belongs to the cited works; no full texts are distributed.
