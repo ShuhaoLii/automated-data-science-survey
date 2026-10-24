@@ -315,7 +315,7 @@ Grouped by the decisions they evaluate (Table 6 of the survey).
 - **OpenML**, *OpenML: networked science in machine learning*, ACM SIGKDD Explorations 2014. [[paper]](https://arxiv.org/abs/1407.7722)
 - **Zöller and Huber**, *Benchmark and survey of automated machine learning frameworks*, Journal of Artificial Intelligence Research 2021. [[paper]](https://jair.org/index.php/jair/article/view/11854)
 - **AMLB**, *AMLB: an AutoML Benchmark*, JMLR 2024. [[paper]](https://jmlr.org/papers/v25/22-0493.html)
-- **TabArena**, *TabArena: A Living Benchmark for Machine Learning on Tabular Data*, NeurIPS Datasets and Benchmarks 2025. [[paper]](https://tabarena.ai)
+- **TabArena**, *TabArena: A Living Benchmark for Machine Learning on Tabular Data*, NeurIPS Datasets and Benchmarks 2026. [[paper]](https://tabarena.ai)
 
 **ADBench**. Decisions evaluated: detector choice across supervision and perturbation settings. Scoring: detection metrics against labels. Families: Deviation detection.
 
