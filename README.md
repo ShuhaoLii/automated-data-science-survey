@@ -10,19 +10,19 @@ Data version 0.1.0 (2026-10-24). The survey covers literature through October 20
 
 The survey organizes automated data science by **what a task estimates**. Seven problem families are defined by the estimation target θ. Two methodological lines are compared through a shared formalization of candidate space, search policy, and budget: classical task-specific automation (five mechanisms, Section 4) and agent-based automation (five mechanisms, Section 5). The central hypothesis is that the relative value of the two lines depends on objective verifiability and search-space closedness, with five further task attributes as moderators.
 
-This repository holds the coded records behind the survey: **110** method papers, **21** surveys, **21** evaluation resources, and **108** background references, together with the result records discussed in Section 6. The [website](https://shuhaolii.github.io/automated-data-science-survey/) offers the same data with filters.
+This repository holds the coded records behind the survey: **143** method papers, **23** surveys, **24** evaluation resources, and **108** background references, together with the result records discussed in Section 6. The [website](https://shuhaolii.github.io/automated-data-science-survey/) offers the same data with filters.
 
 ### Method papers by problem family and mechanism
 
 | Family | 4.1 | 4.2 | 4.3 | 4.4 | 4.5 | 5.1 | 5.2 | 5.3 | 5.4 | 5.5 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Completion | 1 | · | 2 | · | · | · | 1 | · | · | · | 4 |
-| Prediction | 6 | 10 | 7 | 12 | 18 | 11 | 1 | 4 | 4 | 3 | 76 |
-| Deviation detection | 2 | · | 2 | 1 | · | · | · | 1 | · | · | 6 |
-| Structure discovery | 1 | · | 2 | · | · | · | · | · | · | · | 3 |
-| Causality and attribution | 2 | · | · | · | · | 1 | · | · | · | · | 3 |
+| Completion | 1 | · | 3 | · | · | · | 1 | 1 | 1 | · | 7 |
+| Prediction | 6 | 10 | 8 | 12 | 18 | 11 | 1 | 4 | 4 | 3 | 77 |
+| Deviation detection | 4 | · | 4 | 1 | 1 | · | 1 | 2 | · | · | 13 |
+| Structure discovery | 2 | 2 | 7 | · | · | · | · | · | · | · | 11 |
+| Causality and attribution | 6 | · | · | · | · | 1 | 3 | · | · | 1 | 11 |
 | Description and insight | 3 | 3 | · | · | · | 3 | 3 | 1 | · | 2 | 17 |
-| Generation | 1 | · | · | · | · | · | · | · | · | · | 1 |
+| Generation | 3 | · | 1 | · | · | · | · | 2 | 1 | · | 7 |
 
 Columns: 4.1 Algorithm selection and HPO; 4.2 Pipeline search; 4.3 Meta-learning and transfer; 4.4 Surrogates and multi-fidelity; 4.5 Neural architecture search; 5.1 Planning and search; 5.2 Tools and program synthesis; 5.3 Feedback and iterative repair; 5.4 Memory and experience reuse; 5.5 Learning and self-evolution. Counts use the primary family of each paper. Totals include papers without an assigned mechanism.
 
@@ -66,12 +66,21 @@ Papers are listed under their primary problem family, then by line and mechanism
 
 - **Baran**, *Baran: Effective Error Correction via a Unified Context Representation and Transfer Learning*, PVLDB 2020. [[paper]](https://doi.org/10.14778/3407790.3407801)
 - **Vessel imputation recommender**, *Meta-learning for vessel time series data imputation method recommendation*, Expert Systems with Applications 2024. [[paper]](https://www.sciencedirect.com/science/article/pii/S0957417424008820)
+- **A-DARTS**, *A-DARTS: Stable Model Selection for Data Repair in Time Series*, ICDE 2025. [[paper]](https://www.unifr.ch/datanetwork/en/assets/public/documents/publications/Cudre-Mauroux_A-Darts_Stable%20Model%20Selection%20for%20Data%20Repair%20in%20Time%20Series.pdf) [[code]](https://github.com/eXascaleInfolab/recimpute)
 
 **Agent-based automation**
 
 *5.2 Tool augmentation and program synthesis*
 
 - **AutoDCWorkflow**, *AutoDCWorkflow: LLM-based Data Cleaning Workflow Auto-Generation and Benchmark*, Findings of EMNLP 2025. [[paper]](https://aclanthology.org/2025.findings-emnlp.410/)
+
+*5.3 Feedback, validation, and iterative improvement*
+
+- **GIDCL**, *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models*, SIGMOD 2024. [[paper]](https://doi.org/10.1145/3698811)
+
+*5.4 Memory, retrieval, and experience reuse*
+
+- **UniDM**, *UniDM: A Unified Framework for Data Manipulation with Large Language Models*, MLSys 2024. [[paper]](https://proceedings.mlsys.org/paper_files/paper/2024/hash/dcb38c6ad7911842ab31081be9540b89-Abstract-Conference.html)
 
 ### Prediction
 
@@ -108,6 +117,7 @@ Papers are listed under their primary problem family, then by line and mechanism
 - **OBOE**, *OBOE: Collaborative filtering for AutoML model selection*, KDD 2019. [[paper]](https://arxiv.org/abs/1808.03233)
 - **FFORMA**, *FFORMA: Feature-based Forecast Model Averaging*, International Journal of Forecasting 2020. [[paper]](https://doi.org/10.1016/j.ijforecast.2019.02.011)
 - **Auto-sklearn 2.0**, *Auto-sklearn 2.0: Hands-free AutoML via meta-learning*, JMLR 2022. [[paper]](https://jmlr.org/papers/v23/21-0992.html)
+- **MetaLIRS**, *MetaLIRS: Meta-learning for Imputation and Regression Selection*, IDEAL 2024. [[paper]](https://doi.org/10.1007/978-3-031-77731-8_15)
 - **TabPFN**, *Accurate Predictions on Small Data with a Tabular Foundation Model*, Nature 2025. [[paper]](https://doi.org/10.1038/s41586-024-08328-6)
 
 *4.4 Surrogate modeling, early stopping, and multi-fidelity evaluation*
@@ -201,22 +211,35 @@ Papers are listed under their primary problem family, then by line and mechanism
 *4.1 Algorithm selection and hyperparameter optimization*
 
 - **Raha**, *Raha: A Configuration-Free Error Detection System*, SIGMOD 2019. [[paper]](https://doi.org/10.1145/3299869.3324956)
+- **AutoOD**, *AutoOD: Automatic Outlier Detection*, SIGMOD 2023. [[paper]](https://doi.org/10.1145/3588700)
+- **AutoTSAD**, *AutoTSAD: Unsupervised Holistic Anomaly Detection for Time Series Data*, PVLDB 2024. [[paper]](https://doi.org/10.14778/3681954.3681978) [[code]](https://hpi.de/naumann/s/autotsad)
 - **HPOD**, *HPOD: Hyperparameter Optimization for Unsupervised Outlier Detection*, AutoML Conference 2024. [[paper]](https://proceedings.mlr.press/v256/zhao24a.html)
 
 *4.3 Meta-learning and experience transfer*
 
 - **MetaOD**, *Automatic unsupervised outlier model selection*, NeurIPS 2021. [[paper]](https://papers.nips.cc/paper_files/paper/2021/file/23c894276a2c5a16470e6a31f4618d73-Paper.pdf)
+- **ELECT**, *Toward Unsupervised Outlier Model Selection*, ICDM 2022. [[paper]](https://arxiv.org/abs/2211.01834) [[code]](https://github.com/yzhao062/ELECT)
 - **ADGym**, *ADGym: Design Choices for Deep Anomaly Detection*, NeurIPS 2023. [[paper]](https://proceedings.nips.cc/paper_files/paper/2023/hash/de670b9d118229d09d9a9bd9dec2598b-Abstract-Datasets_and_Benchmarks.html) [[code]](https://github.com/Minqi824/ADGym)
+- **Semi-supervised detector selection**, *Meta-Learning for Automated Selection of Anomaly Detectors for Semi-Supervised Datasets*, IDA 2023. [[paper]](https://doi.org/10.1007/978-3-031-30047-9_31)
 
 *4.4 Surrogate modeling, early stopping, and multi-fidelity evaluation*
 
 - **HyPer**, *Fast unsupervised deep outlier model selection with hypernetworks*, KDD 2024. [[paper]](https://arxiv.org/abs/2307.10529)
 
+*4.5 Neural architecture search*
+
+- **AutoOD (NAS)**, *Automated Anomaly Detection via Curiosity-Guided Search and Self-Imitation Learning*, IEEE TNNLS 2021. [[paper]](https://arxiv.org/abs/2006.11321)
+
 **Agent-based automation**
+
+*5.2 Tool augmentation and program synthesis*
+
+- **ZeroED**, *ZeroED: Hybrid Zero-Shot Error Detection through Large Language Model Reasoning*, ICDE 2025. [[paper]](https://doi.org/10.1109/ICDE65448.2025.00234) [[code]](https://github.com/ZJU-Data-Governance-and-Services-Team/ZeroED)
 
 *5.3 Feedback, validation, and iterative improvement*
 
 - **AD-AGENT**, *AD-AGENT: A Multi-agent Framework for End-to-end Anomaly Detection*, Findings of IJCNLP-AACL 2025. [[paper]](https://arxiv.org/abs/2505.12594)
+- **Argos**, *Argos: Agentic Time-Series Anomaly Detection with Autonomous Rule Generation via Large Language Models*, arXiv 2025. [[paper]](https://arxiv.org/abs/2501.14170)
 
 ### Structure discovery
 
@@ -226,12 +249,23 @@ Papers are listed under their primary problem family, then by line and mechanism
 
 *4.1 Algorithm selection and hyperparameter optimization*
 
+- **AutoML4Clust**, *AutoML4Clust: Efficient AutoML for Clustering Analyses*, EDBT 2021. [[paper]](https://doi.org/10.5441/002/edbt.2021.32)
 - **Multi Algorithm Selection**, *Multi Algorithm Selection and Hyperparameter Optimization for Automated Clustering*, DSAA 2025. [[paper]](https://ieeexplore.ieee.org/document/11247998/)
+
+*4.2 Pipeline and structured search*
+
+- **TPE-AutoClust**, *TPE-AutoClust: A Tree-based Pipline Ensemble Framework for Automated Clustering*, ICDM Workshops 2022. [[paper]](https://doi.org/10.1109/ICDMW58026.2022.00149)
+- **PoAC**, *Problem-oriented AutoML in Clustering*, arXiv 2024. [[paper]](https://arxiv.org/abs/2409.16218)
 
 *4.3 Meta-learning and experience transfer*
 
+- **Distance-based clustering recommendation**, *Clustering algorithm selection by meta-learning systems: A new distance-based problem characterization and ranking combination methods*, Information Sciences 2015. [[paper]](https://doi.org/10.1016/j.ins.2014.12.044)
+- **AutoClust**, *AutoClust: A Framework for Automated Clustering Based on Cluster Validity Indices*, ICDM 2020. [[paper]](https://doi.org/10.1109/ICDM50108.2020.00153)
+- **AutoCluster**, *AutoCluster: Meta-learning Based Ensemble Method for Automated Unsupervised Clustering*, PAKDD 2021. [[paper]](https://doi.org/10.1007/978-3-030-75768-7_20)
+- **cSmartML**, *cSmartML: A Meta Learning-Based Framework for Automated Selection and Hyperparameter Tuning for Clustering*, IEEE BigData 2021. [[paper]](https://doi.org/10.1109/BigData52589.2021.9671542)
 - **MARCO-GE**, *Automatic selection of clustering algorithms using supervised graph embedding*, Information Sciences 2021. [[paper]](https://arxiv.org/abs/2011.08225)
 - **ML2DAC**, *ML2DAC: Meta-learning to Democratize AutoML for Clustering Analyses*, SIGMOD 2023. [[paper]](https://doi.org/10.1145/3589289)
+- **EffEns**, *Ensemble Clustering based on Meta-Learning and Hyperparameter Optimization*, PVLDB 2024. [[paper]](https://doi.org/10.14778/3681954.3681970) [[code]](https://github.com/tschechlovdev/EffEns)
 
 ### Causality and attribution
 
@@ -241,7 +275,11 @@ Papers are listed under their primary problem family, then by line and mechanism
 
 *4.1 Algorithm selection and hyperparameter optimization*
 
+- **Influence-function validation**, *Validating Causal Inference Models via Influence Functions*, ICML 2019. [[paper]](https://proceedings.mlr.press/v97/alaa19a.html)
+- **OCT**, *Tuning Causal Discovery Algorithms*, PGM 2020. [[paper]](https://proceedings.mlr.press/v138/biza20a.html) [[code]](https://github.com/mensxmachina/OCT)
+- **AutoXAI**, *AutoXAI: A Framework to Automatically Select the Most Adapted XAI Solution*, CIKM 2022. [[paper]](https://doi.org/10.1145/3511808.3557247) [[code]](https://github.com/RobinCugny/AutoXAI)
 - **CATE model selection study**, *Empirical Analysis of Model Selection for Heterogeneous Causal Effect Estimation*, ICLR 2024. [[paper]](https://proceedings.iclr.cc/paper_files/paper/2024/hash/71484f17ae8ddd0500c8571bed59926d-Abstract-Conference.html) [[code]](https://github.com/divyat09/cate-estimator-selection)
+- **OTSL**, *Tuning structure learning algorithms with out-of-sample and resampling strategies*, Knowledge and Information Systems 2024. [[paper]](https://doi.org/10.1007/s10115-024-02111-9)
 - **AutoCATE**, *AutoCATE: End-to-end, automated treatment effect estimation*, ICML 2025. [[paper]](https://proceedings.mlr.press/v267/vanderschueren25a.html)
 
 **Agent-based automation**
@@ -249,6 +287,16 @@ Papers are listed under their primary problem family, then by line and mechanism
 *5.1 Planning and search strategies*
 
 - **Causal-Copilot**, *Causal-Copilot: An Autonomous Causal Analysis Agent*, arXiv 2025. [[paper]](https://arxiv.org/abs/2504.13263)
+
+*5.2 Tool augmentation and program synthesis*
+
+- **RCACopilot**, *Automatic Root Cause Analysis via Large Language Models for Cloud Incidents*, EuroSys 2024. [[paper]](https://www.microsoft.com/en-us/research/publication/automatic-root-cause-analysis-via-large-language-models-for-cloud-incidents)
+- **RCAgent**, *RCAgent: Cloud Root Cause Analysis by Autonomous Agents with Tool-Augmented Large Language Models*, CIKM 2024. [[paper]](https://doi.org/10.1145/3627673.3680016)
+- **MATMCD**, *Exploring Multi-Modal Data with Tool-Augmented LLM Agents for Precise Causal Discovery*, Findings of ACL 2025. [[paper]](https://arxiv.org/abs/2412.13667)
+
+*5.5 Learning and self-evolution*
+
+- **LLM4Causal**, *LLM4Causal: Democratized Causal Tools for Everyone via Large Language Model*, COLM 2024. [[paper]](https://openreview.net/forum?id=H1Edd5d2JP)
 
 ### Description and insight
 
@@ -305,6 +353,23 @@ Papers are listed under their primary problem family, then by line and mechanism
 *4.1 Algorithm selection and hyperparameter optimization*
 
 - **STNG**, *A novel and fully automated platform for synthetic tabular data generation and validation*, Scientific Reports 2024. [[paper]](https://doi.org/10.1038/s41598-024-73608-0)
+- **TSAA**, *Data Augmentation Policy Search for Long-Term Forecasting*, TMLR 2025. [[paper]](https://openreview.net/forum?id=Wnd0XY0twh)
+- **AutoDA-Timeseries**, *AutoDA-Timeseries: Automated Data Augmentation for Time Series*, ICLR 2026. [[paper]](https://openreview.net/forum?id=vTLmHAkoIW)
+
+*4.3 Meta-learning and experience transfer*
+
+- **VAE hyperparameter recommendation**, *Meta-learning approach for variational autoencoder hyperparameter tuning*, Journal of Universal Computer Science 2025. [[paper]](https://doi.org/10.3897/jucs.124087)
+
+**Agent-based automation**
+
+*5.3 Feedback, validation, and iterative improvement*
+
+- **TAGAL**, *TAGAL: Tabular Data Generation using Agentic LLM Methods*, ECML PKDD Workshops 2025. [[paper]](https://hdl.handle.net/2078.5/269888)
+- **MALLM-GAN**, *MALLM-GAN: Multi-Agent Large Language Model as Generative Adversarial Network for Synthesizing Tabular Data*, Findings of ACL 2026. [[paper]](https://arxiv.org/abs/2406.10521)
+
+*5.4 Memory, retrieval, and experience reuse*
+
+- **SYNTHONY**, *SYNTHONY: A Stress-Aware, Intent-Conditioned Agent for Deep Tabular Generative Models Selection*, arXiv 2026. [[paper]](https://arxiv.org/abs/2604.00293)
 
 ## 🧪 Evaluation resources
 
@@ -344,7 +409,10 @@ Grouped by the decisions they evaluate (Table 6 of the survey).
 
 - **Wild-Time**, *Wild-Time: A benchmark of in-the-wild distribution shift over time*, NeurIPS 2022. [[paper]](https://papers.neurips.cc/paper_files/paper/2022/file/43119db5d59f07cc08fca7ba6820179a-Paper-Datasets_and_Benchmarks.pdf)
 - **MT-Bench and Chatbot Arena**, *Judging LLM-as-a-judge with MT-Bench and Chatbot Arena*, NeurIPS 2023. [[paper]](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract.html)
+- **MSAD**, *Choose Wisely: An Extensive Evaluation of Model Selection for Anomaly Detection in Time Series*, PVLDB 2023. [[paper]](https://www.vldb.org/pvldb/vol16/p3418-boniol.pdf) [[code]](https://github.com/boniolp/MSAD)
+- **Ni et al.**, *Automatic Data Repair: Are We Ready to Deploy?*, PVLDB 2024. [[paper]](https://doi.org/10.14778/3675034.3675051)
 - **OpenRCA**, *OpenRCA: Can Large Language Models Locate the Root Cause of Software Failures?*, ICLR 2025. [[paper]](https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf) [[code]](https://github.com/microsoft/OpenRCA)
+- **TSB-AutoAD**, *TSB-AutoAD: Towards Automated Solutions for Time-Series Anomaly Detection*, PVLDB 2025. [[paper]](https://doi.org/10.14778/3749646.3749699) [[code]](https://github.com/TheDatumOrg/TSB-AutoAD)
 - **AgentDS**, *AgentDS Technical Report: Benchmarking the Future of Human-AI Collaboration in Domain-Specific Data Science*, arXiv 2026. [[paper]](https://agentds.org/)
 - **TML-Bench**, *TML-Bench: Benchmark for Data Science Agents on Tabular ML Tasks*, arXiv 2026. [[paper]](https://arxiv.org/abs/2603.05764) [[code]](https://github.com/MykolaPinchuk/TML-bench/tree/master)
 - **DSAgentBench**, *DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?*, arXiv 2026. [[paper]](https://arxiv.org/abs/2608.10366) [[code]](https://github.com/vis-nlp/DSAgentBench)
@@ -372,6 +440,8 @@ Other surveys in the corpus:
 
 - **Shahriari et al.**, *Taking the human out of the loop: A review of Bayesian optimization*, Proceedings of the IEEE 2015. [[paper]](https://lips.cs.princeton.edu/bibliography/shahriari2016loop/)
 - **Zhu et al.**, *A survey on automatic infographics and visualization recommendations*, Visual Informatics 2020. [[paper]](https://www.semanticscholar.org/paper/A-survey-on-automatic-infographics-and-Zhu-Sun/8b5e8e91bcaec2de998737b181bb4638e4e77553)
+- **Ma et al.**, *The Need for Unsupervised Outlier Model Selection: A Review and Evaluation of Internal Evaluation Strategies*, ACM SIGKDD Explorations 2023. [[paper]](https://www.andrew.cmu.edu/user/lakoglu/pubs/23-SigKDDExplor-UnsupervisedModelSelection-WhitePaperSurvey.pdf)
+- **Poulakis et al.**, *A Survey on AutoML Methods and Systems for Clustering*, ACM TKDD 2024. [[paper]](https://doi.org/10.1145/3643564)
 - **Garouani**, *An experimental survey and Perspective View on Meta-Learning for Automated Algorithms Selection and Parametrization*, arXiv 2025. [[paper]](https://arxiv.org/abs/2504.06207)
 - **Testini et al.**, *Measuring data science automation: A survey of evaluation tools for AI assistants and agents*, arXiv 2025. [[paper]](https://arxiv.org/abs/2506.08800)
 - **Kesarwani and Tripathi**, *Large Language Model-Based Data Science Agents: A Comprehensive Survey of Architectures, Workflow Automation, and Emerging Research Challenges*, Journal of Scientific Innovation and Advanced Research (JSIAR) 2026. [[paper]](https://jsiar.com/JSIAR-A-26-04600.html)
