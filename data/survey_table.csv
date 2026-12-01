@@ -1,12 +1,12 @@
 row,label,citekeys,organizing_axis,problem_families,method_lines,result_level_synthesis
-1,Rahman et al. 2025,rahman2025llm,Data science life cycle,Not used,Agent,No
-2,Zhu et al. 2025; Luo et al. 2026,zhu2025survey;luo2026data,Autonomy levels L0 to L5,Not used,Agent,No
-3,Chen et al. 2025; Sun et al. 2025,chen2025large;sun2025survey,Agent design elements,Not used,Agent,No
+1,Rahman et al. 2025,rahman2025llm,Data science life cycle,Not used,Agentic,No
+2,Zhu et al. 2025; Luo et al. 2026,zhu2025survey;luo2026data,Autonomy levels L0 to L5,Not used,Agentic,No
+3,Chen et al. 2025; Sun et al. 2025,chen2025large;sun2025survey,Agent design elements,Not used,Agentic,No
 4,Tornede et al. 2024,tornede2023automl,Opportunities and risks of combining LLMs and AutoML,Not used,Both,No
-5,De Bie et al. 2021,de2105automating,Openness and domain-context dependence,Not used,Classical,No
-6,Hutter et al. 2019,hutter2019automated,"Methods, systems, challenges",Prediction; description and insight,Classical,Yes
-7,Zöller and Huber 2021,zoller2021benchmark,Pipeline steps,Prediction,Classical,Yes
-8,Barbudo et al. 2023,barbudo2023eight,Knowledge discovery stages,Not used,Classical,No
-9,Shen et al. 2018; Elsken et al. 2019; Baratchi et al. 2024,shen2018automated;elsken2019neural;baratchi2024automated,"Search space, strategy, performance estimation",Prediction,Classical,No
-10,Yang and Shami 2020; Ren et al. 2021; He et al. 2021,yang2020hyperparameter;ren2021comprehensive;he2021automl,"HPO families, NAS challenges, pipeline stages",Prediction,Classical,Yes
-11,This survey,,Estimation target,All seven,Both,Yes
+5,De Bie et al. 2022,de2105automating,Openness and domain-context dependence,Not used,Algorithmic,No
+6,Hutter et al. 2019,hutter2019automated,"Methods, systems, challenges",Prediction; description and insight,Algorithmic,Yes
+7,Zöller and Huber 2021,zoller2021benchmark,Pipeline steps,Prediction,Algorithmic,Yes
+8,Barbudo et al. 2023,barbudo2023eight,Knowledge discovery stages,Not used,Algorithmic,No
+9,Shen et al. 2018; Elsken et al. 2019; Baratchi et al. 2024,shen2018automated;elsken2019neural;baratchi2024automated,"Search space, strategy, performance estimation",Prediction,Algorithmic,No
+10,Yang and Shami 2020; Ren et al. 2021; He et al. 2021,yang2020hyperparameter;ren2021comprehensive;he2021automl,"HPO families, NAS challenges, pipeline stages",Prediction,Algorithmic,Yes
+11,This survey,,Analysis target,All seven,Both,Yes

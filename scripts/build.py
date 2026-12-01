@@ -17,20 +17,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
 FAMILY_ORDER = ["completion", "prediction", "deviation", "structure", "causality", "insight", "generation"]
-LINE_ORDER = ["classical", "hybrid", "agent"]
+LINE_ORDER = ["algorithmic", "hybrid", "agentic"]
+COMPONENT_LINE = {"algorithmic": "4", "hybrid": "4", "agentic": "5"}
 
 
 def load():
     d = {
         "config": C.load_config(),
         "families": C.read_csv(C.VOCAB / "families.csv"),
-        "mechanisms": C.read_csv(C.VOCAB / "mechanisms.csv"),
+        "components": C.read_csv(C.VOCAB / "components.csv"),
+        "checks": C.read_csv(C.VOCAB / "checks.csv"),
         "attributes": C.read_csv(C.VOCAB / "attributes.csv"),
         "lines": C.read_csv(C.VOCAB / "lines.csv"),
         "modalities": C.read_csv(C.VOCAB / "modalities.csv"),
         "exclusions": C.read_csv(C.VOCAB / "exclusion_codes.csv"),
         "papers": C.read_csv(C.DATA / "papers.csv"),
-        "results": C.read_csv(C.DATA / "results.csv"),
+        "evidence": C.read_csv(C.DATA / "evidence.csv"),
+        "operating_points": C.read_csv(C.DATA / "operating_points.csv"),
         "survey_table": C.read_csv(C.DATA / "survey_table.csv"),
         "resource_groups": C.read_csv(C.DATA / "resource_groups.csv"),
     }
@@ -40,7 +43,8 @@ def load():
 def validate(d):
     errors, warnings = [], []
     fam = {f["id"] for f in d["families"]}
-    mech = {m["id"] for m in d["mechanisms"]}
+    comp = {m["id"] for m in d["components"]}
+    checks = {c["code"] for c in d["checks"]}
     lines = {x["id"] for x in d["lines"]}
     mods = {m["id"] for m in d["modalities"]}
     excl = {e["code"] for e in d["exclusions"]}
@@ -64,8 +68,8 @@ def validate(d):
         for f in C.split(p["family_secondary"]):
             if f not in fam:
                 errors.append(f"{where}: secondary family {f!r}")
-        if p["mechanism"] and p["mechanism"] not in mech:
-            errors.append(f"{where}: mechanism {p['mechanism']!r}")
+        if p["component"] and p["component"] not in comp:
+            errors.append(f"{where}: component {p['component']!r}")
         if p["line"] and p["line"] not in lines:
             errors.append(f"{where}: line {p['line']!r}")
         if p["modality"] and p["modality"] not in mods:
@@ -81,10 +85,10 @@ def validate(d):
                 errors.append(f"{where}: missing family")
             if not p["line"]:
                 errors.append(f"{where}: missing line")
-            if not p["mechanism"]:
-                warnings.append(f"{where}: no mechanism assigned")
-            elif p["line"] in ("classical", "agent") and not p["mechanism"].startswith("4" if p["line"] == "classical" else "5"):
-                errors.append(f"{where}: mechanism {p['mechanism']} does not belong to line {p['line']}")
+            if not p["component"]:
+                warnings.append(f"{where}: no decision component assigned")
+            elif not p["component"].startswith(COMPONENT_LINE.get(p["line"], "?")):
+                errors.append(f"{where}: component {p['component']} does not belong to line {p['line']}")
         if role == "background" and not p["family"]:
             errors.append(f"{where}: background record without family")
         if not (p["added"] == "survey" or re.fullmatch(r"\d{4}-\d{2}-\d{2}", p["added"] or "")):
@@ -92,11 +96,20 @@ def validate(d):
         if len(p["summary"].split()) > 30:
             warnings.append(f"{where}: summary longer than 30 words")
 
-    for r in d["results"]:
+    for i, r in enumerate(d["evidence"], 2):
+        where = f"evidence.csv line {i}"
         if r["source"] not in by_key:
-            errors.append(f"results.csv {r['result_id']}: unknown source {r['source']}")
+            errors.append(f"{where}: unknown source {r['source']}")
         if r["family"] not in fam:
-            errors.append(f"results.csv {r['result_id']}: family {r['family']!r}")
+            errors.append(f"{where}: family {r['family']!r}")
+        if r["line"] not in lines:
+            errors.append(f"{where}: line {r['line']!r}")
+        for c in C.split(r["unmet_checks"]):
+            if c not in checks:
+                errors.append(f"{where}: unknown check {c!r}")
+    for r in d["operating_points"]:
+        if r["source"] not in by_key:
+            errors.append(f"operating_points.csv: unknown source {r['source']}")
     for r in d["survey_table"]:
         for k in C.split(r["citekeys"]):
             if k not in by_key:
@@ -124,7 +137,7 @@ def stats(d):
     methods = [p for p in inc if p["role"] == "method"]
     matrix = defaultdict(int)
     for p in methods:
-        matrix[(p["family"], p["mechanism"] or "none")] += 1
+        matrix[(p["family"], p["component"] or "none")] += 1
     return {
         "methods": len(methods),
         "surveys": sum(p["role"] == "survey" for p in inc),
@@ -134,7 +147,9 @@ def stats(d):
         "methods_by_line": dict(Counter(p["line"] for p in methods)),
         "methods_by_family": dict(Counter(p["family"] for p in methods)),
         "methods_with_link": sum(bool(C.link(p)) for p in methods),
-        "family_by_mechanism": {f"{a}|{b}": n for (a, b), n in sorted(matrix.items())},
+        "family_by_component": {f"{a}|{b}": n for (a, b), n in sorted(matrix.items())},
+        "evidence_rows": len(d["evidence"]),
+        "evidence_scenarios": len({r["scenario_id"] for r in d["evidence"]}),
     }
 
 
@@ -151,13 +166,15 @@ def write_json(d, st):
         "meta": {k: cfg.get(k) for k in cfg},
         "stats": st,
         "families": d["families"],
-        "mechanisms": d["mechanisms"],
+        "components": d["components"],
+        "checks": d["checks"],
         "attributes": d["attributes"],
         "lines": d["lines"],
         "modalities": d["modalities"],
         "exclusions": d["exclusions"],
         "papers": papers,
-        "results": d["results"],
+        "evidence": d["evidence"],
+        "operating_points": d["operating_points"],
         "survey_table": d["survey_table"],
         "resource_groups": d["resource_groups"],
     }
@@ -210,11 +227,19 @@ def first_author(p):
     return f"{last_name(a[0])} et al." if len(a) > 1 or more else last_name(a[0])
 
 
+def full_title(cfg):
+    t, sub = cfg["title"].strip(), (cfg.get("subtitle") or "").strip()
+    if not sub:
+        return t
+    return f"{t} {sub}" if t[-1:] in "?!:." else f"{t}: {sub}"
+
+
 def readme(d, st):
     cfg = d["config"]
     fams = {f["id"]: f for f in d["families"]}
-    mechs = {m["id"]: m for m in d["mechanisms"]}
+    comps = {m["id"]: m for m in d["components"]}
     lines = {x["id"]: x for x in d["lines"]}
+    checks = {c["code"]: c for c in d["checks"]}
     P = d["papers"]
     by_key = {p["citekey"]: p for p in P}
     inc = [p for p in P if p["status"] == "included"]
@@ -223,9 +248,10 @@ def readme(d, st):
     w = L.append
 
     title = cfg["title"]
+    ftitle = full_title(cfg)
     w(f"# {title}")
     w("")
-    w(f"Resources for the survey *{title} {cfg.get('subtitle', '')}*.".replace("  ", " "))
+    w(f"Resources for the survey *{ftitle}*.")
     w("")
     links = []
     links.append(f"📄 [Paper]({cfg['paper_url']})" if cfg.get("paper_url") else "📄 Paper (link to be added)")
@@ -239,61 +265,69 @@ def readme(d, st):
     w("")
     w("## 🧭 Overview")
     w("")
-    w("The survey organizes automated data science by **what a task estimates**. Seven problem families are defined by the estimation target θ. "
-      "Two methodological lines are compared through a shared formalization of candidate space, search policy, and budget: "
-      "classical task-specific automation (five mechanisms, Section 4) and agent-based automation (five mechanisms, Section 5). "
-      "The central hypothesis is that the relative value of the two lines depends on objective verifiability and search-space closedness, "
-      "with five further task attributes as moderators.")
+    w("The survey organizes automated data science by **what a task must produce**. Seven problem families are defined by their analysis target θ, "
+      "and seven task attributes describe the setting of each task. Two lines of work are reviewed through the same five decision components "
+      "(candidate space, search policy, budget allocation, selection feedback, and experience reuse): **algorithmic automation**, where a procedure "
+      "fixed before execution makes the decisions (Section 4), and **agentic automation**, where a large language model makes them at run time (Section 5). "
+      "The evidence is read through two task conditions, objective verifiability and search-space closedness; the other five attributes moderate them.")
     w("")
     w(f"This repository holds the coded records behind the survey: **{st['methods']}** method papers, **{st['surveys']}** surveys, "
-      f"**{st['resources']}** evaluation resources, and **{st['background']}** background references, together with the result records "
-      "discussed in Section 6. The [website]({}) offers the same data with filters.".format(cfg["site_url"]))
+      f"**{st['resources']}** evaluation resources, and **{st['background']}** background references, together with the evidence table of Section 6. "
+      "The survey cites representative systems; the full set of coded records is listed here. "
+      "The [website]({}) offers the same data with filters.".format(cfg["site_url"]))
     w("")
 
-    # coverage matrix
-    w("### Method papers by problem family and mechanism")
+    w("### Method papers by problem family and decision component")
     w("")
-    cols = [m for m in d["mechanisms"]]
-    head = "| Family | " + " | ".join(m["id"] for m in cols) + " | Total |"
-    w(head)
+    alg = [m for m in d["components"] if m["line"] == "algorithmic"]
+    ag = [m for m in d["components"] if m["line"] == "agentic"]
+    cols = alg + ag
+    w("| Family | " + " | ".join(f"{m['id']}" for m in cols) + " | Total |")
     w("|" + "---|" * (len(cols) + 2))
     for f in FAMILY_ORDER:
-        row = [sum(1 for p in methods if p["family"] == f and p["mechanism"] == m["id"]) for m in cols]
+        row = [sum(1 for p in methods if p["family"] == f and p["component"] == m["id"]) for m in cols]
         total = sum(1 for p in methods if p["family"] == f)
         w(f"| {fams[f]['name']} | " + " | ".join(str(x) if x else "·" for x in row) + f" | {total} |")
     w("")
-    w("Columns: " + "; ".join(f"{m['id']} {m['short']}" for m in cols) + ". "
-      "Counts use the primary family of each paper. Totals include papers without an assigned mechanism.")
+    w("Columns 4.1 to 4.5 are the components of algorithmic automation and 5.1 to 5.5 those of agentic automation: "
+      + "; ".join(f"{a['id']} and {b['id']} {a['name'].lower()}" for a, b in zip(alg, ag)) + ". "
+      "Counts use the primary family and the primary decision component of each paper; hybrids are counted with algorithmic automation. "
+      "Totals include papers without an assigned component.")
     w("")
 
     w("## 🧩 Problem families")
     w("")
-    w("| Family | Estimation target θ | Evaluation basis | Section |")
-    w("|---|---|---|---|")
+    w("| Family | Analysis target θ | Example on daily store sales | Evaluation basis | Section |")
+    w("|---|---|---|---|---|")
     for f in FAMILY_ORDER:
         x = fams[f]
-        w(f"| [{x['name']}](#{anchor(x['name'])}) | {md_escape(x['theta'][:1].upper() + x['theta'][1:])} | {md_escape(x['evaluation_basis'])} | {x['section']} |")
+        w(f"| [{x['name']}](#{anchor(x['name'])}) | {md_escape(x['target'])} | {md_escape(x['example'])} | {md_escape(x['evaluation_basis'])} | {x['section']} |")
     w("")
-    w("## ⚙️ Mechanisms")
+    w("## ⚙️ Decision components")
     w("")
-    w("| Classical task-specific automation | Agent-based automation |")
-    w("|---|---|")
-    cl = [m for m in cols if m["line"] == "classical"]
-    ag = [m for m in cols if m["line"] == "agent"]
-    for a, b in zip(cl, ag):
-        w(f"| {a['id']} {a['name']} | {b['id']} {b['name']} |")
+    w("Both lines are reviewed by the same five decision components. Algorithmic feedback ranks candidates with a score, whereas agentic feedback "
+      "also locates what to change; algorithmic automation allocates budget across candidates, whereas most agentic systems treat the budget as a stopping condition.")
+    w("")
+    w(f"| Component | {lines['algorithmic']['name']} (Section 4) | {lines['agentic']['name']} (Section 5) |")
+    w("|---|---|---|")
+    for a, b in zip(alg, ag):
+        w(f"| **{a['name']}** | {a['id']}. {md_escape(a['description'])} | {b['id']}. {md_escape(b['description'])} |")
+    w("")
+    w(f"A system is **hybrid** when {lines['hybrid']['description'][2:3].lower()}{lines['hybrid']['description'][3:]}" if False else
+      "A system is **hybrid** when a language model only replaces a component of an algorithmic procedure over a fixed candidate space, "
+      "as in LLAMBO, which uses one as the surrogate model and candidate sampler of Bayesian optimization (Section 2.2).")
     w("")
 
     w("## 📚 Methods")
     w("")
-    w("Papers are listed under their primary problem family, then by line and mechanism. "
+    w("Papers are listed under their primary problem family, then by line and decision component. "
       "Excluded candidates and their exclusion codes are kept in [data/papers.csv](data/papers.csv).")
     w("")
     for f in FAMILY_ORDER:
         fp = [p for p in methods if p["family"] == f]
         w(f"### {fams[f]['name']}")
         w("")
-        w(f"θ is {fams[f]['theta']}. Selection feedback: {fams[f]['selection_feedback'][:1].lower() + fams[f]['selection_feedback'][1:]}.")
+        w(f"Analysis target: {fams[f]['target'][:1].lower() + fams[f]['target'][1:]}. Feedback during selection: {fams[f]['selection_feedback'][:1].lower() + fams[f]['selection_feedback'][1:]}.")
         w("")
         for ln in LINE_ORDER:
             lp = [p for p in fp if p["line"] == ln]
@@ -303,21 +337,55 @@ def readme(d, st):
             w("")
             groups = defaultdict(list)
             for p in lp:
-                groups[p["mechanism"]].append(p)
-            for mid in sorted(groups, key=lambda x: x or "9"):
-                label = f"{mid} {mechs[mid]['name']}" if mid else "Mechanism not assigned"
+                groups[p["component"]].append(p)
+            for cid in sorted(groups, key=lambda x: x or "9"):
+                label = f"{cid} {comps[cid]['name']}" if cid else "No decision component assigned"
                 w(f"*{label}*")
                 w("")
-                for p in sorted(groups[mid], key=lambda p: (p["year"], p["name"].lower())):
+                for p in sorted(groups[cid], key=lambda p: (p["year"], p["name"].lower())):
                     w(item(p))
                 w("")
         if not fp:
             w("No method paper in the reviewed corpus has this primary family.")
             w("")
 
+    w("## 📊 Evidence by scenario")
+    w("")
+    w("Representative results from Section 6, arranged by scenario so that a reader can start from a task and see which methods have evidence for it. "
+      "Each result is read within the study that reports it; rows are not comparable across studies and do not form a leaderboard.")
+    w("")
+    w("| Scenario | Method | Line | Shown advantage | Cost | Main caveat | Unmet checks |")
+    w("|---|---|---|---|---|---|---|")
+    prev = None
+    for r in d["evidence"]:
+        src = by_key[r["source"]]
+        name = f"[{md_escape(r['method'])}]({C.link(src)})" if C.link(src) else md_escape(r["method"])
+        if r["scenario_id"] != prev:
+            scen = f"**{fams[r['family']]['name']}**: {md_escape(r['scenario'])} ({md_escape(r['feedback_and_space'])})"
+        else:
+            scen = ""
+        prev = r["scenario_id"]
+        unmet = " ".join(C.split(r["unmet_checks"])) or "None"
+        w(f"| {scen} | {name} | {lines[r['line']]['name'].split()[0]} | {md_escape(r['shown_advantage'])} | {md_escape(r['cost'])} | {md_escape(r['main_caveat'])} | {md_escape(unmet)} |")
+    w("")
+    w("Unmet checks: " + "; ".join(f"**{c}** {checks[c]['check'][:1].lower() + checks[c]['check'][1:]}" for c in checks) + ". "
+      "USD amounts are language-model API costs only.")
+    w("")
+    if d["operating_points"]:
+        src = by_key[d["operating_points"][0]["source"]]
+        ref = f"{first_author(src)} {src['year']}"
+        ref = f"[{ref}]({C.link(src)})" if C.link(src) else ref
+        w(f"Quality and cost can rank systems differently. Operating points from the MARS study ({ref}):")
+        w("")
+        w("| System | Time limit | Medal rate | Mean API cost (USD) |")
+        w("|---|---|---|---|")
+        for r in d["operating_points"]:
+            w(f"| {r['system']} | {r['time_limit']} | {r['medal_rate']} | {r['api_cost_usd']} |")
+        w("")
+
     w("## 🧪 Evaluation resources")
     w("")
-    w("Grouped by the decisions they evaluate (Table 6 of the survey).")
+    w("Grouped by the decisions they evaluate.")
     w("")
     grouped = set()
     for g in d["resource_groups"]:
@@ -364,28 +432,9 @@ def readme(d, st):
             w(item(p))
         w("")
 
-    w("## 📊 Reported comparisons")
-    w("")
-    w("Representative within-family comparisons from Section 6.2 and Table 4. Each row keeps the original setting; "
-      "rows are not comparable with each other and are not a leaderboard.")
-    w("")
-    w("| Family | Comparison | Reported result | Evaluation level |")
-    w("|---|---|---|---|")
-    for r in d["results"]:
-        comp = f"{r['method']} vs. {r['comparator']}" if r["comparator"] else r["method"]
-        setting = f"{r['setting']}; budget: {r['budget'][:1].lower() + r['budget'][1:]}" if r["budget"] else r["setting"]
-        val = r["method_value"] + (f" vs. {r['comparator_value']}" if r["comparator_value"] else "")
-        cost = f"; API cost {r['cost_usd']} USD" if r["cost_usd"] else ""
-        res = f"{r['metric']}: {val} ({r['direction']} is better){cost}"
-        src = by_key[r["source"]]
-        ref = f"{first_author(src)} {src['year']}"
-        ref = f"[{ref}]({C.link(src)})" if C.link(src) else ref
-        w(f"| {fams[r['family']]['name']} | {md_escape(comp)} ({ref}). {md_escape(setting)} | {md_escape(res)} | {md_escape(r['evaluation_level'])} |")
-    w("")
-
     w("## 🏛️ Background references")
     w("")
-    w("Works that define the estimation targets and validation requirements of each family (Section 3).")
+    w("Works that define the analysis targets and validation requirements of each family (Section 3).")
     w("")
     for f in FAMILY_ORDER:
         bp = sorted([p for p in inc if p["role"] == "background" and p["family"] == f], key=lambda p: p["year"])
@@ -405,11 +454,12 @@ def readme(d, st):
     w("")
     w("| File | Contents |")
     w("|---|---|")
-    w("| [data/papers.csv](data/papers.csv) | One row per record: role, inclusion status, metadata, line, mechanism, families, modality, summary, and where the survey cites it |")
-    w("| [data/results.csv](data/results.csv) | Result records discussed in Section 6 with setting, budget, cost, and evaluation level |")
-    w("| [data/survey_table.csv](data/survey_table.csv) | Table 1, related surveys |")
-    w("| [data/resource_groups.csv](data/resource_groups.csv) | Table 6, evaluation resources by decisions evaluated |")
-    w("| [data/vocab/](data/vocab/) | Families, mechanisms (with the attribute fit of Table 5), attributes, lines, modalities, exclusion codes |")
+    w("| [data/papers.csv](data/papers.csv) | One row per record: role, inclusion status, metadata, line, decision component, families, modality, summary, and where the survey cites it |")
+    w("| [data/evidence.csv](data/evidence.csv) | The evidence table of Section 6: scenario, method, line, shown advantage, cost, main caveat, and unmet checks |")
+    w("| [data/operating_points.csv](data/operating_points.csv) | Quality and cost operating points discussed in Section 6 |")
+    w("| [data/survey_table.csv](data/survey_table.csv) | Related surveys compared in Section 1 |")
+    w("| [data/resource_groups.csv](data/resource_groups.csv) | Evaluation resources grouped by the decisions they evaluate |")
+    w("| [data/vocab/](data/vocab/) | Families, decision components, task attributes, lines, evidence checks, modalities, exclusion codes |")
     if (C.DATA / "references.bib").exists():
         w("| [data/references.bib](data/references.bib) | BibTeX entries for every record, with DOI, URL, or arXiv identifiers |")
     w("")
@@ -426,7 +476,7 @@ def readme(d, st):
     authors = " and ".join(cfg.get("authors") or ["AUTHORS"])
     w("```bibtex")
     w("@article{survey-placeholder,")
-    w(f"  title   = {{{title} {cfg.get('subtitle', '')}}},".replace("  }", "}"))
+    w(f"  title   = {{{ftitle}}},")
     w(f"  author  = {{{authors}}},")
     w("  journal = {arXiv preprint" + (f" arXiv:{cfg['arxiv_id']}" if cfg.get("arxiv_id") else "") + "},")
     w(f"  year    = {{{cfg['data_snapshot'][:4]}}}")

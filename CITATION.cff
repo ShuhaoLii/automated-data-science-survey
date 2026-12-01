@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: If you use these resources, please cite the survey.
-title: "Which Automation Fits Which Data Science Problem? A Unified Survey of Automated Data Science"
+title: 'Know the Problem, Then Automate: A Comprehensive Survey of Automated Data Science'
 type: dataset
-version: 0.1.0
-date-released: 2026-10-24
+version: 0.2.0
+date-released: 2026-12-01
 license:
   - CC-BY-4.0
   - MIT
@@ -14,7 +14,7 @@ authors:
     given-names: Shuhao
 preferred-citation:
   type: article
-  title: "Which Automation Fits Which Data Science Problem? A Unified Survey of Automated Data Science"
+  title: 'Know the Problem, Then Automate: A Comprehensive Survey of Automated Data Science'
   authors:
     - family-names: Li
       given-names: Shuhao

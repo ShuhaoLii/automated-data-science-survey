@@ -1,4 +1,4 @@
 id,name,description,section
-classical,Classical task-specific automation,"Searches a space of algorithms, parameters, pipelines, or architectures fixed before search, under a given target and criterion.",4
-agent,Agent-based automation,"Places a language model inside the search policy to plan, call tools, write programs, and revise them from feedback.",5
-hybrid,Hybrid,Uses a language model inside a classical optimization loop.,8.1
+algorithmic,Algorithmic automation,"A procedure fixed before execution produces the decisions within a candidate space fixed in advance, as in Bayesian optimization, evolutionary search, or meta-learned recommenders.",2.2
+agentic,Agentic automation,"A large language model produces the decisions: at run time it chooses the next action, such as calling a tool or writing a program, observes the result, and continues. A system is agentic whenever a language model chooses or writes executed actions, even if an algorithm such as tree search organizes the exploration.",2.2
+hybrid,Hybrid,"A language model only replaces a component of an algorithmic procedure over a fixed candidate space, such as the surrogate model or candidate sampler of Bayesian optimization.",2.2

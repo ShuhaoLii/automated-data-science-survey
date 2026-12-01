@@ -1,0 +1,34 @@
+scenario_id,family,scenario,feedback_and_space,method,source,line,shown_advantage,cost,main_caveat,unmet_checks
+S01,completion,Imputing missing values,masked entries; fixed space,HyperImpute,jarrett2022hyperimpute,algorithmic,RMSE 18% below best ICE,Not reported,Masked tests only,X;M;C;N
+S01,completion,Imputing missing values,masked entries; fixed space,A-DARTS,khayati2025darts,algorithmic,F1 0.84 vs 0.69 (RAHA),Not reported,Needs repair history,X;M;C;R;N;Q
+S02,completion,Detecting and repairing errors,injected errors or reference answers; bounded space,GIDCL,yan2024gidcl,agentic,"F1 0.97 vs 0.67 (Raha, Baran)",Not aligned,Needs 20 labels,M;R;N
+S02,completion,Detecting and repairing errors,injected errors or reference answers; bounded space,AutoDCWorkflow,li2025autodcworkflow,agentic,F1 0.63 vs 0.30 (prompting),Not reported,Vs prompting only,X;M;C;R
+S03,prediction,Tabular prediction with labels,held-out labels; a fixed library suffices,auto-sklearn,feurer2015efficient,algorithmic,"6 wins, 3 losses vs Auto-WEKA",30 h,Fixed learner library,X
+S03,prediction,Tabular prediction with labels,held-out labels; a fixed library suffices,SELA,chi2024sela,agentic,"Score 53.3 vs 53.2 (AutoGluon), 46.1 (auto-sklearn)",0.05 USD,Budgets differ,M
+S04,prediction,Tuning training under a fixed budget,validation bpb; fixed space or open code; inference excluded,TPE,ferreira2026can,algorithmic,bpb 0.9768,24 GPU h,One task,M*
+S04,prediction,Tuning training under a fixed budget,validation bpb; fixed space or open code; inference excluded,LM proposer,ferreira2026can,agentic,bpb 0.9862,24 GPU h,One task,M*
+S04,prediction,Tuning training under a fixed budget,validation bpb; fixed space or open code; inference excluded,LM agent,ferreira2026can,agentic,"bpb 0.9770, 0.9814, 0.9826",24 GPU h,Backbone-dependent,M*
+S04,prediction,Tuning training under a fixed budget,validation bpb; fixed space or open code; inference excluded,LM + CMA-ES,ferreira2026can,hybrid,bpb 0.9739,24 GPU h,One task,M*
+S05,prediction,End-to-end ML engineering,hidden test sets; open code,MARS,chen2026mars,agentic,Medal 43.1% vs 24.4% (AIRA-dojo),60.5 USD,Highest API cost,X
+S05,prediction,End-to-end ML engineering,hidden test sets; open code,MLZero,fang2025mlzero,agentic,Success 92.0% vs 25.3% (AIDE),0.25 USD,"Success, not score",X;Q
+S06,prediction,Spatio-temporal forecasting,held-out series; fixed space or open code,AutoCTS+,wu2023autocts+,algorithmic,MAE 17.73 vs 18.85 (AutoCTS),53.5 vs 473.8 GPU h,Pretraining excluded,X;M;R
+S06,prediction,Spatio-temporal forecasting,held-out series; fixed space or open code,ST-LEGO,li2026st,agentic,MAE 10.16 vs 14.08 (TimeMixer),0.04 USD,Training cost omitted,X;M;R
+S07,deviation,Detection without target labels,labeled history; fixed space,MetaOD,zhao2021automatic,algorithmic,MAP 58.7% above LOF,Under 1 s,Needs labeled history,X;M;R
+S07,deviation,Detection without target labels,labeled history; fixed space,HPOD,zhao2024hpod,algorithmic,AP rank 0.68 vs 0.41 (defaults),Not reported,Needs labeled history,X;M;C;R;Q
+S08,deviation,Building detection pipelines or rules,executability or event labels; open code,AD-AGENT,yang2025adagent,agentic,170 of 170 pipelines run,0.015 USD,Quality unreported,X;R;Q
+S08,deviation,Building detection pipelines or rules,executability or event labels; open code,Argos,gu2025argos,agentic,Event F1 0.897 vs 0.819 (LSTMAD),Tokens only,Best of 5 trials,X;M;R
+S09,structure,Clustering without labels,internal criteria or external labels; fixed space,MARCO-GE,cohen2021automatic,algorithmic,MRR 0.822 vs 0.509,Not reported,Internal criteria only,X;M;C;R;N;Q
+S09,structure,Clustering without labels,internal criteria or external labels; fixed space,ML2DAC,treder2023ml2dac,algorithmic,ARI 27.6% vs 17.3%,Not reported,Needs labeled history,X;C;R
+S09,structure,Clustering without labels,internal criteria or external labels; fixed space,AutoCluster,liu2021autocluster,algorithmic,ARI 0.776 vs 0.705,Not reported,Synthetic benchmarks,X;M;C;N
+S10,causality,Estimating treatment effects,simulated effects; fixed space,AutoCATE,vanderschueren2025autocate,algorithmic,"√PEHE vs T-GB: 1.25/1.86 (IHDP), 1.52/1.38 (ACIC)",Not reported,Ranking flips,X;M;C;R;N
+S10,causality,Estimating treatment effects,simulated effects; fixed space,Mahajan et al.,mahajan2024empirical,algorithmic,PEHE ratio 0.21 vs 0.31,Not reported,Semi-synthetic data,X;M;C;N
+S11,causality,Causal discovery and root causes,synthetic graphs or text overlap; open code,Causal-Copilot,wang2025causal,agentic,Graph F1 0.95 vs 0.79 (GPT-4o),Not reported,Synthetic graphs,X;M;C;R;N
+S11,causality,Causal discovery and root causes,synthetic graphs or text overlap; open code,RCAgent,wang2024rcagent,agentic,METEOR 15.15 vs 6.44 (ReAct),Not reported,Text-overlap score,X;M;C;R;Q
+S12,insight,Recommending charts or insights,designers' choices or coverage; fixed grammar,VizML,hu2019vizml,algorithmic,Accuracy 79.4% vs 65.1%,Not reported,Mimics designer choices,X;C;R;Q
+S12,insight,Recommending charts or insights,designers' choices or coverage; fixed grammar,QuickInsights,ding2019quickinsights,algorithmic,"Same coverage, 5 s vs 15 s",5 s,"Speed, not quality",X;R;Q
+S13,insight,Answering questions over data,reference answers or insights; open code,Data Interpreter,hong2025data,agentic,Acc. 94.9% vs 75.9% (model alone),0.017 USD,Vs model alone,X;M;R
+S13,insight,Answering questions over data,reference answers or insights; open code,DS-STAR,nam2025ds,agentic,Acc. 45.2% vs 12.7% (model alone),0.23 USD,Vs model alone,X;M;R
+S13,insight,Answering questions over data,reference answers or insights; open code,DataSeer,liu2026dataseer,agentic,Insight score 0.512 vs 0.431,Not reported,Single benchmark,X;M;C;R
+S14,generation,Choosing or building a generator,utility and similarity; fixed set or language model,STNG,rashidi2024novel,algorithmic,First on 7 of 9 tasks,Not reported,No privacy criterion,X;M;C;R;Q
+S14,generation,Choosing or building a generator,utility and similarity; fixed set or language model,SYNTHONY,son2026synthony,algorithmic,Rank correlation 0.573 vs 0.422,Not reported,"Scoring rule, not LM",X;M;C;R;Q
+S14,generation,Choosing or building a generator,utility and similarity; fixed set or language model,MALLM-GAN,ling2026mallm,agentic,TSTR F1 0.79 vs 0.78 (SMOTE),Not reported,100-row setting only,X;M;C

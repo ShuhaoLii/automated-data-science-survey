@@ -1,0 +1,5 @@
+source,system,time_limit,medal_rate,api_cost_usd,setting,note
+chen2026mars,AIDE,24 hours,23.1%,10.6,Mixed-modality benchmark; Gemini-2.5-Pro; mean of three runs,
+chen2026mars,AIRA-dojo,24 hours,24.4%,39.0,Mixed-modality benchmark; Gemini-2.5-Pro; mean of three runs,
+chen2026mars,MARS,24 hours,43.1%,60.5,Mixed-modality benchmark; Gemini-2.5-Pro; mean of three runs,
+chen2026mars,MARS,4 hours,28.4%,9.6,Mixed-modality benchmark; Gemini-2.5-Pro; mean of three runs,Higher medal rate and lower API cost than both 24-hour baselines.

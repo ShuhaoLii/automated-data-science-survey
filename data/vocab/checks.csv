@@ -1,0 +1,8 @@
+code,check,group
+X,The comparator belongs to the other line,comparison
+M,"A common time, compute, or evaluation budget was set",comparison
+M*,"A common training budget was set, but it excludes language-model inference",comparison
+C,Cost was reported,reporting
+R,The result averages three or more independent runs,reporting
+N,"The data and references are real rather than masked, simulated, or produced by an internal criterion",measurement
+Q,"The result measures final task quality rather than executability, a ranking, or a composite score",measurement

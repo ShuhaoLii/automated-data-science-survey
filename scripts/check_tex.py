@@ -11,12 +11,16 @@ The manuscript is not part of this repository. Pass its path:
 
 Checks
   1. every key cited in the manuscript tables exists in data/papers.csv
-  2. Table 3 (tab:coverage): each cited method sits in the row of its
-     family and the column of its line
-  3. Table 1 and Table 6 keys match data/survey_table.csv and
-     data/resource_groups.csv
-  4. every source in data/results.csv is cited in the manuscript
+  2. coverage table (tab:coverage): each cited method sits in the row of its
+     family and the column of its line (algorithmic or agentic)
+  3. survey table (tabsurveycomp) and resource table (tabbenchmarkcoverage)
+     keys match data/survey_table.csv and data/resource_groups.csv
+  4. evidence table (tabevidence): its sources match data/evidence.csv, and
+     each row's line matches the record
   5. included methods that the manuscript does not cite (informational)
+
+Citations inside tables are located as "Table N" and inside figures as
+"Figure N"; all other citations by section or subsection number.
 """
 import argparse
 import re
@@ -62,40 +66,47 @@ def parse(tex_path):
     current = ""
     locs = {}  # key -> set of section ids
     tables = {}  # label -> raw table text
-    tcount = 0
+    tcount = fcount = 0
     token = re.compile(
-        r"\\(section|subsection)\*?\{|\\begin\{(table\*?)\}|\\end\{(table\*?)\}|"
+        r"\\(section|subsection)\*?\{|\\begin\{(table\*?|xltabular|figure\*?)\}|\\end\{(table\*?|xltabular|figure\*?)\}|"
         + CITE_RE.pattern
     )
     pos = 0
-    in_table = None
-    table_start = 0
+    in_float = None
+    float_start = 0
+    float_name = ""
     while True:
         m = token.search(body, pos)
         if not m:
             break
         kind = m.group(1)
-        if kind == "section":
+        if kind == "section" and not in_float:
             sec += 1
             sub = 0
             current = str(sec)
-        elif kind == "subsection":
+        elif kind == "subsection" and not in_float:
             sub += 1
             current = f"{sec}.{sub}"
-        elif m.group(2):
-            in_table = m.group(2)
-            table_start = m.end()
-        elif m.group(3) and in_table:
-            raw = body[table_start : m.start()]
+        elif m.group(2) and not in_float:
+            in_float = m.group(2).rstrip("*")
+            float_start = m.end()
+            if in_float == "figure":
+                fcount += 1
+                float_name = f"Figure {fcount}"
+            else:
+                tcount += 1
+                float_name = f"Table {tcount}"
+        elif m.group(3) and in_float and m.group(3).rstrip("*") == in_float:
+            raw = body[float_start : m.start()]
             lab = re.search(r"\\label\{([^}]*)\}", raw)
-            tcount += 1
-            if lab:
+            if lab and in_float != "figure":
                 tables[lab.group(1)] = raw
-                TABLE_NAMES[lab.group(1)] = f"Table {tcount}"
-            in_table = None
-        else:
+                TABLE_NAMES[lab.group(1)] = float_name
+            in_float = None
+        elif m.group(4) is not None:
+            where = float_name if in_float else current
             for k in [k.strip() for k in m.group(4).split(",") if k.strip()]:
-                locs.setdefault(k, set()).add(current)
+                locs.setdefault(k, set()).add(where)
         pos = m.end()
     if r"\appendix" in body:
         pass
@@ -107,7 +118,7 @@ def table_keys(raw):
 
 
 def coverage_rows(raw):
-    """Rows of Table 3 as (family_id, classical_keys, agent_keys)."""
+    """Rows of the coverage table as (family_id, algorithmic_keys, agentic_keys)."""
     rows = []
     for row in raw.split("\\\\"):
         cells = row.split("&")
@@ -121,7 +132,8 @@ def coverage_rows(raw):
 
 def sort_sections(secs):
     def k(s):
-        return [int(x) for x in s.split(".") if x.isdigit()]
+        kind = 0 if s[:1].isdigit() else (1 if s.startswith("Table") else 2)
+        return [kind] + [int(x) for x in re.findall(r"\d+", s)]
     return sorted(secs, key=k)
 
 
@@ -141,40 +153,59 @@ def main():
             if k not in by_key:
                 problems.append(f"{TABLE_NAMES.get(lab, lab)}: {k} is not in papers.csv")
 
+    cov = TABLE_NAMES.get("tab:coverage", "Coverage table")
     if "tab:coverage" in tables:
-        for fam, classical, agent in coverage_rows(tables["tab:coverage"]):
-            for col, keys in (("classical", classical), ("agent", agent)):
+        for fam, algorithmic, agentic in coverage_rows(tables["tab:coverage"]):
+            for col, keys in (("algorithmic", algorithmic), ("agentic", agentic)):
                 for k in sorted(keys):
                     p = by_key.get(k)
                     if not p:
                         continue
                     fams = {p["family"]} | set(C.split(p["family_secondary"]))
                     if fam not in fams:
-                        problems.append(f"Table 3: {k} is in the {fam} row but its families are {sorted(fams)}")
+                        problems.append(f"{cov}: {k} is in the {fam} row but its families are {sorted(fams)}")
                     if p["role"] == "method" and p["line"] not in (col, "hybrid"):
-                        problems.append(f"Table 3: {k} is in the {col} column but its line is {p['line']}")
+                        problems.append(f"{cov}: {k} is in the {col} column but its line is {p['line']}")
                     if p["role"] != "method" or p["status"] != "included":
-                        notes.append(f"Table 3: {k} is cited as {col} automation but is recorded as {p['role']}, {p['status'] or 'n/a'}")
+                        notes.append(f"{cov}: {k} is cited as {col} automation but is recorded as {p['role']}, {p['status'] or 'n/a'}")
 
     if "tabsurveycomp" in tables:
         want = table_keys(tables["tabsurveycomp"])
         have = {k for r in C.read_csv(C.DATA / "survey_table.csv") for k in C.split(r["citekeys"])}
         for k in sorted(want - have):
-            problems.append(f"Table 1: {k} is missing from survey_table.csv")
+            problems.append(f"{TABLE_NAMES['tabsurveycomp']}: {k} is missing from survey_table.csv")
         for k in sorted(have - want):
-            problems.append(f"survey_table.csv: {k} is not in Table 1")
+            problems.append(f"survey_table.csv: {k} is not in {TABLE_NAMES['tabsurveycomp']}")
 
     if "tabbenchmarkcoverage" in tables:
         want = table_keys(tables["tabbenchmarkcoverage"])
         have = {k for r in C.read_csv(C.DATA / "resource_groups.csv") for k in C.split(r["citekeys"])}
         for k in sorted(want - have):
-            problems.append(f"Table 6: {k} is missing from resource_groups.csv")
+            problems.append(f"{TABLE_NAMES['tabbenchmarkcoverage']}: {k} is missing from resource_groups.csv")
         for k in sorted(have - want):
-            problems.append(f"resource_groups.csv: {k} is not in Table 6")
+            problems.append(f"resource_groups.csv: {k} is not in {TABLE_NAMES['tabbenchmarkcoverage']}")
 
-    for r in C.read_csv(C.DATA / "results.csv"):
+    evidence = C.read_csv(C.DATA / "evidence.csv")
+    if "tabevidence" in tables:
+        ev = TABLE_NAMES["tabevidence"]
+        want = table_keys(tables["tabevidence"])
+        have = {r["source"] for r in evidence}
+        for k in sorted(want - have):
+            problems.append(f"{ev}: {k} is missing from evidence.csv")
+        for k in sorted(have - want):
+            problems.append(f"evidence.csv: {k} is not in {ev}")
+        lines = {}
+        for r in evidence:
+            lines.setdefault(r["source"], set()).add(r["line"])
+        for k, ls in sorted(lines.items()):
+            p = by_key.get(k)
+            if p and len(ls) == 1 and p["line"] not in ls:
+                problems.append(f"{ev}: {k} is listed as {next(iter(ls))} but its line is {p['line']}")
+            if p and len(ls) > 1:
+                notes.append(f"{ev}: {k} reports rows for several lines ({', '.join(sorted(ls))}); its record line is {p['line']}")
+    for r in evidence + C.read_csv(C.DATA / "operating_points.csv"):
         if r["source"] not in locs:
-            problems.append(f"results.csv: {r['result_id']} source {r['source']} is not cited")
+            problems.append(f"{r['source']} is used in data/ but not cited in the manuscript")
 
     cited = set(locs)
     unregistered = sorted(cited - set(by_key))

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which Automation Fits Which Data Science Problem?</title>
-<meta name="description" content="Coded records of a survey of automated data science: seven problem families, classical and agent-based mechanisms, evaluation resources, and reported comparisons.">
+<title>Know the Problem, Then Automate</title>
+<meta name="description" content="Coded records of a survey of automated data science: seven problem families, algorithmic and agentic automation reviewed by five decision components, an evidence table by scenario, and evaluation resources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
@@ -155,9 +155,9 @@ table.toy { border-collapse: separate; border-spacing: 0; font-size: 15px; min-w
 .theta dd { margin: 0; }
 .split { display: flex; gap: 0; height: 8px; border-radius: 4px; overflow: hidden; max-width: 320px; background: var(--surface-2); margin: 4px 0 6px; }
 .split span { display: block; height: 100%; }
-.split .s-classical { background: var(--ink); }
+.split .s-algorithmic { background: var(--ink); }
 .split .s-hybrid { background: var(--ink-3); }
-.split .s-agent { background: var(--rule-2); }
+.split .s-agentic { background: var(--rule-2); }
 .split-legend { font-size: 13.5px; color: var(--ink-2); display: flex; gap: 14px; flex-wrap: wrap; }
 .split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 
@@ -208,22 +208,17 @@ table.matrix { border-collapse: separate; border-spacing: 3px; min-width: 860px;
 .tip.on { opacity: 1; }
 .tip b { font-weight: 600; }
 
-/* ---------- mechanisms ---------- */
-.mech-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
-.fit-wrap { overflow-x: auto; }
-table.fit { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
-.fit th, .fit td { padding: 9px 10px; border-bottom: 1px solid var(--rule); }
-.fit thead th { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-align: center; vertical-align: bottom; }
-.fit thead tr.groups td { border-bottom: 0; }
-.fit thead tr.groups th { border-bottom: 0; padding-bottom: 0; color: var(--ink); font-size: 13px; }
-.fit thead tr.groups th span { display: block; border-bottom: 2px solid var(--ink); padding-bottom: 5px; }
-.fit th.mname { text-align: left; font-weight: 500; color: var(--ink); }
-.fit th.mname small { color: var(--ink-3); font-weight: 400; margin-right: 8px; font-size: 13px; }
-.fit tbody tr.line th { text-align: left; font-family: var(--serif); font-weight: 500; font-size: 17px; padding-top: 22px; border-bottom: 1px solid var(--rule-2); }
-.fit td { text-align: center; font-size: 17px; line-height: 1; }
-.fit td.cnt { text-align: right; font-size: 14px; color: var(--ink-2); }
-.fit .req::before { content: "\25CF"; }
-.fit .han::before { content: "\25CB"; }
+/* ---------- components ---------- */
+.comp-wrap { overflow-x: auto; }
+table.comp { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
+.comp th, .comp td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
+.comp thead th { font-size: 13px; color: var(--ink-2); font-weight: 600; border-bottom: 2px solid var(--ink); padding-top: 0; }
+.comp tbody th { font-weight: 600; color: var(--ink); width: 18%; }
+.comp td { width: 41%; color: var(--ink-2); }
+.comp td .cid { color: var(--ink-3); font-size: 13px; margin-right: 6px; }
+.comp td .linkish { display: inline-block; margin-top: 6px; font-size: 13.5px; }
+.attr-intro { margin: 40px 0 0; max-width: 64ch; color: var(--ink-2); }
+.attr-intro h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; color: var(--ink); margin: 0 0 6px; }
 .attr-defs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .attr-defs h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; color: var(--ink); }
 .attr-defs dl { margin: 0; font-size: 14.5px; }
@@ -268,15 +263,24 @@ a.paper-title:hover { text-decoration-color: currentColor; }
 .more { margin: 18px 0 0; }
 
 /* ---------- evidence ---------- */
-.ev { border-top: 1px solid var(--rule-2); }
-.ev-row.cont { border-top: 0; }
-.ev-row { display: grid; grid-template-columns: 190px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
-.ev-row .fam { display: flex; gap: 10px; align-items: baseline; font-weight: 600; }
-.ev-row .fam i { width: 10px; height: 10px; border-radius: 50%; background: var(--fc); flex: none; transform: translateY(1px); }
-.ev-row .k { display: none; font-size: 12.5px; color: var(--ink-3); margin-bottom: 2px; }
-.ev-row .val { font-weight: 600; }
-.ev-row .note { color: var(--ink-2); font-size: 14px; margin-top: 4px; }
-.ev-head { display: grid; grid-template-columns: 190px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; font-size: 13px; color: var(--ink-3); padding: 0 0 8px; }
+.takeaways { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.takeaways li { border-top: 2px solid var(--ink); padding-top: 10px; font-size: 15px; color: var(--ink-2); }
+.takeaways b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+.evtable-wrap { overflow-x: auto; }
+table.evt { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 14.5px; }
+.evt th, .evt td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+.evt thead th { font-size: 13px; color: var(--ink-2); font-weight: 600; border-bottom: 2px solid var(--ink); }
+.evt tr.scen th { padding-top: 20px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--rule-2); }
+.evt tr.scen th i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--fc); margin-right: 8px; }
+.evt tr.scen th span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
+.evt td.m { font-weight: 600; color: var(--ink); }
+.evt td.adv { color: var(--ink); }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.evt th:last-child, .evt td:last-child { width: 170px; }
+.chip { font-size: 12px; font-weight: 600; border: 1px solid var(--rule-2); border-radius: 4px; padding: 1px 6px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chip.none { border-style: dashed; font-weight: 400; }
+.checks-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+.checks-legend b { color: var(--ink); }
 .op { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; margin-top: 56px; align-items: start; }
 .op h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0 0 10px; line-height: 1.25; }
 .op p { color: var(--ink-2); font-family: var(--serif); font-size: 17px; margin: 0 0 10px; }
@@ -325,18 +329,15 @@ pre.bib { background: var(--surface); padding: 14px; border-radius: 8px; overflo
 .site-foot { margin-top: 88px; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-3); }
 .site-foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .status { padding: 40px 0; color: var(--ink-2); }
-.explorer > *, .op > *, .group > *, .data-grid > *, .ev-row > * { min-width: 0; }
-.toy-wrap, .matrix-wrap, .fit-wrap, .svtable-wrap { position: relative; }
+.explorer > *, .op > *, .group > *, .data-grid > *, .takeaways > * { min-width: 0; }
+.toy-wrap, .matrix-wrap, .comp-wrap, .evtable-wrap, .svtable-wrap { position: relative; }
 
 @media (max-width: 960px) {
   .hero-top { grid-template-columns: 1fr; }
   .hero-top .lede { margin-top: 4px; }
   .filters { grid-template-columns: 1fr 1fr; }
   .filters label.q { grid-column: 1 / -1; }
-  .ev-row, .ev-head { grid-template-columns: 1fr 1fr; }
-  .ev-head { display: none; }
-  .ev-row .k { display: block; }
-  .ev-row .fam { grid-column: 1 / -1; }
+  .takeaways { grid-template-columns: 1fr; gap: 10px; }
   .op { grid-template-columns: 1fr; gap: 16px; }
   .attr-defs { grid-template-columns: 1fr; gap: 8px; }
 }
@@ -352,7 +353,6 @@ pre.bib { background: var(--surface); padding: 14px; border-radius: 8px; overflo
   .toy th, .toy td { padding-left: 7px; padding-right: 7px; }
   .group { grid-template-columns: 1fr; gap: 10px; }
   .data-grid { grid-template-columns: 1fr; }
-  .ev-row { grid-template-columns: 1fr; gap: 8px; }
   .brand { font-size: 15px; }
   .site-head .wrap { gap: 12px; }
 }
@@ -367,7 +367,7 @@ pre.bib { background: var(--surface); padding: 14px; border-radius: 8px; overflo
     <a class="brand" href="#top">Automated data science survey</a>
     <nav class="nav" aria-label="Sections">
       <a href="#coverage">Coverage</a>
-      <a href="#mechanisms">Mechanisms</a>
+      <a href="#components">Components</a>
       <a href="#papers">Papers</a>
       <a href="#evidence">Evidence</a>
       <a href="#resources">Benchmarks</a>
@@ -381,9 +381,9 @@ pre.bib { background: var(--surface); padding: 14px; border-radius: 8px; overflo
   <div class="wrap">
     <section class="hero" aria-labelledby="title">
       <div class="hero-top">
-        <h1 id="title">Which automation fits which data science problem?</h1>
+        <h1 id="title">Know the problem, then automate</h1>
         <div>
-          <p class="lede">A survey of classical and agent-based automation, organized by what a task estimates. Pick a problem family to see its target on one small table.</p>
+          <p class="lede">A survey of algorithmic and agentic automation in data science, organized by what each task must produce. Pick a problem family to see its analysis target on a table of daily store sales.</p>
           <div class="hero-links" id="hero-links"></div>
         </div>
       </div>
@@ -412,8 +412,8 @@ pre.bib { background: var(--surface); padding: 14px; border-radius: 8px; overflo
 "use strict";
 const FAMILY_ORDER = ["completion", "prediction", "deviation", "structure", "causality", "insight", "generation"];
 const ROLE_LABEL = { method: "Methods", survey: "Surveys", resource: "Benchmarks", background: "Background", excluded: "Excluded" };
-const LINE_LABEL = { classical: "Classical", agent: "Agent", hybrid: "Hybrid" };
-const S = { data: null, fam: {}, mech: {}, byKey: {}, f: { role: "method", q: "", family: "", line: "", mechanism: "", cited: false, added: false, sort: "year" }, shown: 60, current: "completion" };
+const LINE_LABEL = { algorithmic: "Algorithmic", agentic: "Agentic", hybrid: "Hybrid" };
+const S = { data: null, fam: {}, comp: {}, byKey: {}, f: { role: "method", q: "", family: "", line: "", component: "", cited: false, added: false, sort: "year" }, shown: 60, current: "completion" };
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = id => document.getElementById(id);
@@ -440,68 +440,69 @@ function repoFile(path) {
 
 /* ------------------------------------------------ toy table */
 const BASE = [
-  ["01", "t1", 12, 7, "α"], ["02", "t2", 11, 8, "α"], ["03", "t3", 15, 9, "β"],
-  ["04", "t4", 14, 7, "β"], ["05", "t5", 13, 6, "α"],
+  ["A", "Fri", "4.00", 118], ["A", "Sat", "4.00", 176], ["B", "Fri", "3.50", 131],
+  ["B", "Sat", "3.50", 129], ["C", "Fri", "4.20", 102], ["C", "Sat", "4.20", 158],
 ];
-const COLS = ["ID", "Date", "Value-A", "Value-B", "Category"];
-const NUM = [false, false, true, true, false];
+const COLS = ["Store", "Day", "Price", "Sales"];
+const NUM = [false, false, true, true];
 // Each view returns rows of cells: { v, cls } plus optional extra rows, header classes, a note, and an arrow line.
 const VIEWS = {
   completion: () => {
-    const miss = { "1,2": 11, "3,3": 7, "4,4": "α" };
+    const miss = { "2,3": 131, "5,3": 158 };
     return {
-      caption: "Observed table with three missing entries. The system fills the specified positions.",
+      caption: "Daily sales of three stores. Two days were not recorded, and the system fills those positions.",
       rows: BASE.map((r, i) => r.map((v, j) => miss[`${i},${j}`] !== undefined ? { v: miss[`${i},${j}`], cls: "hl dash", sr: "filled value" } : { v })),
-      note: "Output: values for the masked positions only. Evaluation hides observed entries and compares the filled values with them.",
+      note: "Output: values at given missing or erroneous positions. Evaluation hides observed entries and compares the filled values with them.",
     };
   },
   prediction: () => ({
-    caption: "Five observed rows and one unobserved sample at t6.",
+    caption: "Six recorded days and two days of next week that have not been observed.",
     rows: BASE.map(r => r.map(v => ({ v }))),
-    extra: [{ cls: "newrow", cells: [{ v: "06" }, { v: "t6" }, { v: "?", cls: "hl dash", sr: "target to predict" }, { v: "?", cls: "hl dash", sr: "target to predict" }, { v: "α" }] }],
-    note: "Output: the target values of a sample that has not been observed. Evaluation uses held-out targets under a fixed split.",
+    extra: [
+      { cls: "newrow", cells: [{ v: "A" }, { v: "Next Fri" }, { v: "4.00" }, { v: "?", cls: "hl dash", sr: "sales to predict" }] },
+      { cls: "newrow", cells: [{ v: "A" }, { v: "Next Sat" }, { v: "4.00" }, { v: "?", cls: "hl dash", sr: "sales to predict" }] },
+    ],
+    note: "Output: target values of samples not yet observed. Evaluation uses held-out targets under a split that respects time.",
   }),
   deviation: () => ({
-    caption: "Row 03 departs from the pattern of the other rows.",
+    caption: "Store B sold far less on Saturday than its pattern suggests.",
     rows: BASE.map((r, i) => r.map((v, j) => {
-      if (i === 2 && j === 2) return { v: 55, cls: "hl", sr: "deviating value" };
-      if (i === 2 && j === 3) return { v: 28, cls: "hl", sr: "deviating value" };
-      if (i === 2 && j === 4) return { v, flag: "Deviates" };
+      if (i === 3 && j === 3) return { v: 41, cls: "hl", sr: "unusual value", flag: "Unusual" };
       return { v };
     })),
-    note: "Output: which observations, or which shifts in the distribution, depart from a reference pattern.",
+    note: "Output: deviation scores of observations, or a change of the distribution, such as a shift in sales after a competitor opens.",
   }),
   structure: () => {
-    const g = ["1", "1", "2", "2", "1"];
+    const g = ["1", "1", "2", "2", "1", "1"];
     return {
-      caption: "Rows grouped by similarity. No label says which group is correct.",
+      caption: "Stores grouped by their weekly pattern. No label says which grouping is correct.",
       cols: [...COLS, "Group"],
       rows: BASE.map((r, i) => [...r.map(v => ({ v })), { v: `Group ${g[i]}`, grp: g[i] }]),
-      note: "Output: a grouping, a low-dimensional representation, or a frequent pattern. Quality depends on the criterion chosen to judge it.",
+      note: "Output: groups, representations, communities, or patterns. Quality depends on the criterion chosen to judge them.",
     };
   },
   causality: () => ({
-    caption: "The question is how intervening on Value-A changes Value-B.",
+    caption: "The question is how a price cut changes sales.",
     head: { 2: "hl", 3: "hl" },
     arrow: true,
     rows: BASE.map(r => r.map((v, j) => j === 2 ? { v, cls: "hl" } : j === 3 ? { v, cls: "hl dash" } : { v })),
-    note: "Output: a causal effect, an influence relation, or a decomposition of contributions to an outcome. Identification assumptions must be stated.",
+    note: "Output: the effect of an intervention, a causal relation, a root cause, or a contribution to an outcome. Identification assumptions must be stated.",
   }),
   insight: () => ({
-    caption: "Rows of category β are highlighted for the finding below.",
-    rows: BASE.map(r => r.map(v => ({ v, cls: r[4] === "β" ? "hl" : "" }))),
-    note: "Finding: Value-A is higher in category β (mean 14.5) than in category α (mean 12.0). Output: a human-readable characterization of the data, checked for correctness and judged for value.",
+    caption: "Saturday rows of stores A and C are highlighted for the finding below.",
+    rows: BASE.map(r => r.map(v => ({ v, cls: r[1] === "Sat" && r[0] !== "B" ? "hl" : "" }))),
+    note: "Finding: sales peak on Saturday at stores A and C (167 on average against 110 on Friday), while store B stays flat. Output: human-readable charts, findings, or reports, checked for correctness and judged for value.",
   }),
   generation: () => ({
-    caption: "Three new rows that correspond to no observed position.",
+    caption: "Three synthetic records that correspond to no observed store or day.",
     rows: BASE.map(r => r.map(v => ({ v, cls: "muted" }))),
     extra: [
-      { sep: "Generated samples" },
-      { cls: "newrow", cells: [{ v: "G1" }, { v: "ta" }, { v: 11 }, { v: 7 }, { v: "α" }] },
-      { cls: "newrow", cells: [{ v: "G2" }, { v: "tb" }, { v: 12 }, { v: 8 }, { v: "α" }] },
-      { cls: "newrow", cells: [{ v: "G3" }, { v: "tc" }, { v: 15 }, { v: 9 }, { v: "β" }] },
+      { sep: "Synthetic records" },
+      { cls: "newrow", cells: [{ v: "S1" }, { v: "Fri" }, { v: "3.90" }, { v: 121 }] },
+      { cls: "newrow", cells: [{ v: "S2" }, { v: "Sat" }, { v: "3.60" }, { v: 138 }] },
+      { cls: "newrow", cells: [{ v: "S3" }, { v: "Sat" }, { v: "4.10" }, { v: 165 }] },
     ],
-    note: "Output: new samples. Fidelity, downstream utility, and privacy are separate criteria, and a composite score does not establish privacy.",
+    note: "Output: new samples for sharing or augmentation. Fidelity, downstream utility, and privacy are separate criteria, and a composite score does not establish privacy.",
   }),
 };
 
@@ -513,7 +514,7 @@ function renderToy(id) {
   const head = cols.map((c, j) => `<th scope="col" class="${NUM[j] ? "num " : ""}${(view.head || {})[j] || ""}">${esc(c)}</th>`).join("");
   const cell = (c, j) => {
     if (c.grp) return `<td><span class="grp ${c.grp === "2" ? "g2" : ""}" aria-hidden="true"></span>${esc(c.v)}</td>`;
-    if (c.flag) return `<td>${esc(c.v)} <span class="flag">${esc(c.flag)}</span></td>`;
+    if (c.flag) return `<td class="${NUM[j] ? "num " : ""}${c.cls || ""}">${esc(c.v)} <span class="flag">${esc(c.flag)}</span></td>`;
     const sr = c.sr ? `<span class="sr-only"> (${esc(c.sr)})</span>` : "";
     return `<td class="${NUM[j] ? "num " : ""}${c.cls || ""}">${esc(c.v)}${sr}</td>`;
   };
@@ -526,7 +527,7 @@ function renderToy(id) {
   const arrow = $("toy-arrow");
   arrow.setAttribute("style", fc(id));
   arrow.innerHTML = view.arrow
-    ? `<b>do(Value-A)</b><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><path d="M1 6h38" stroke="var(--fc)" stroke-width="2"/><path d="M36 1l7 5-7 5" fill="none" stroke="var(--fc)" stroke-width="2"/></svg><b>Value-B</b><span class="sr-only">Intervention on Value-A and its effect on Value-B</span>`
+    ? `<b>do(Price)</b><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><path d="M1 6h38" stroke="var(--fc)" stroke-width="2"/><path d="M36 1l7 5-7 5" fill="none" stroke="var(--fc)" stroke-width="2"/></svg><b>Sales</b><span class="sr-only">Intervention on price and its effect on sales</span>`
     : "";
   const note = $("toy-note");
   note.setAttribute("style", fc(id));
@@ -536,7 +537,7 @@ function renderToy(id) {
 /* ------------------------------------------------ families */
 function methodCounts(fid) {
   const ms = S.data.papers.filter(p => p.role === "method" && p.status === "included" && p.family === fid);
-  const by = { classical: 0, hybrid: 0, agent: 0 };
+  const by = { algorithmic: 0, hybrid: 0, agentic: 0 };
   ms.forEach(p => { by[p.line] = (by[p.line] || 0) + 1; });
   return { total: ms.length, by };
 }
@@ -555,35 +556,36 @@ function selectFamily(id) {
   const f = S.fam[id];
   const c = methodCounts(id);
   const pct = k => c.total ? (100 * c.by[k] / c.total) : 0;
-  const parts = [`${c.by.classical} classical`];
+  const parts = [`${c.by.algorithmic} algorithmic`];
   if (c.by.hybrid) parts.push(`${c.by.hybrid} hybrid`);
-  parts.push(`${c.by.agent} agent-based`);
+  parts.push(`${c.by.agentic} agentic`);
   $("theta").innerHTML = `
-    <h2>θ is ${esc(f.theta)}.</h2>
+    <p class="fine" style="margin:0 0 4px">Analysis target θ</p>
+    <h2>${esc(f.target)}</h2>
     <dl>
+      <dt>Example</dt><dd>${esc(f.example)}</dd>
       <dt>Evaluation basis</dt><dd>${esc(f.evaluation_basis)}</dd>
-      <dt>Assessed</dt><dd>${esc(f.assessed_quantities)}</dd>
       <dt>Main check</dt><dd>${esc(f.validation_requirement)}</dd>
       <dt>Selection feedback</dt><dd>${esc(f.selection_feedback)}</dd>
     </dl>
     <p><b>${c.total}</b> method ${c.total === 1 ? "paper has" : "papers have"} this as primary family: ${parts.join(", ")}.</p>
     <div class="split" role="img" aria-label="${esc(parts.join(", "))}">
-      <span class="s-classical" style="width:${pct("classical")}%"></span><span class="s-hybrid" style="width:${pct("hybrid")}%"></span><span class="s-agent" style="width:${pct("agent")}%"></span>
+      <span class="s-algorithmic" style="width:${pct("algorithmic")}%"></span><span class="s-hybrid" style="width:${pct("hybrid")}%"></span><span class="s-agentic" style="width:${pct("agentic")}%"></span>
     </div>
-    <div class="split-legend"><span><i style="background:var(--ink)"></i>Classical</span>${c.by.hybrid ? '<span><i style="background:var(--ink-3)"></i>Hybrid</span>' : ""}<span><i style="background:var(--rule-2)"></i>Agent-based</span></div>
+    <div class="split-legend"><span><i style="background:var(--ink)"></i>Algorithmic</span>${c.by.hybrid ? '<span><i style="background:var(--ink-3)"></i>Hybrid</span>' : ""}<span><i style="background:var(--rule-2)"></i>Agentic</span></div>
     <p style="margin-top:18px"><button class="btn" type="button" id="see-fam">List the ${c.total} ${esc(f.name.toLowerCase())} ${c.total === 1 ? "paper" : "papers"}</button></p><p class="fine">Defined in Section ${esc(f.section)} of the survey.</p>`;
-  $("see-fam").addEventListener("click", () => { setFilters({ role: "method", family: id, mechanism: "", line: "" }); jump("papers"); });
+  $("see-fam").addEventListener("click", () => { setFilters({ role: "method", family: id, component: "", line: "" }); jump("papers"); });
 }
 
 /* ------------------------------------------------ coverage */
 function bin(n) { return n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : n <= 9 ? 4 : n <= 14 ? 5 : 6; }
 function renderCoverage() {
-  const M = S.data.mechanisms;
-  const cl = M.filter(m => m.line === "classical"), ag = M.filter(m => m.line === "agent");
+  const M = S.data.components;
+  const cl = M.filter(m => m.line === "algorithmic"), ag = M.filter(m => m.line === "agentic");
   const methods = S.data.papers.filter(p => p.role === "method" && p.status === "included");
-  const count = (f, m) => methods.filter(p => p.family === f && p.mechanism === m).length;
-  const head1 = `<tr><td></td><th class="grp" colspan="${cl.length}" scope="colgroup">Classical task-specific automation</th><td class="gap"></td><th class="grp" colspan="${ag.length}" scope="colgroup">Agent-based automation</th><td></td></tr>`;
-  const mh = m => `<th class="mid" scope="col">${esc(m.id)}<span>${esc(m.short)}</span></th>`;
+  const count = (f, m) => methods.filter(p => p.family === f && p.component === m).length;
+  const head1 = `<tr><td></td><th class="grp" colspan="${cl.length}" scope="colgroup">Algorithmic automation</th><td class="gap"></td><th class="grp" colspan="${ag.length}" scope="colgroup">Agentic automation</th><td></td></tr>`;
+  const mh = m => `<th class="mid" scope="col">${esc(m.id)}<span>${esc(m.name)}</span></th>`;
   const head2 = `<tr><td></td>${cl.map(mh).join("")}<td class="gap"></td>${ag.map(mh).join("")}<th class="mid" scope="col">Total</th></tr>`;
   const rows = FAMILY_ORDER.map(f => {
     const cells = ms => ms.map(m => {
@@ -594,20 +596,20 @@ function renderCoverage() {
     const tot = methods.filter(p => p.family === f).length;
     return `<tr style="${fc(f)}"><th class="row" scope="row"><i aria-hidden="true"></i>${esc(S.fam[f].name)}</th>${cells(cl)}<td class="gap"></td>${cells(ag)}<td class="tot">${tot}</td></tr>`;
   }).join("");
-  const colTot = ms => ms.map(m => `<td>${methods.filter(p => p.mechanism === m.id).length}</td>`).join("");
+  const colTot = ms => ms.map(m => `<td>${methods.filter(p => p.component === m.id).length}</td>`).join("");
   const foot = `<tr><th scope="row">All families</th>${colTot(cl)}<td class="gap"></td>${colTot(ag)}<td class="tot">${methods.length}</td></tr>`;
   const hybrid = methods.filter(p => p.line === "hybrid");
-  const unassigned = methods.filter(p => !p.mechanism);
+  const unassigned = methods.filter(p => !p.component);
   const notes = [];
-  if (hybrid.length) notes.push(`${hybrid.map(p => esc(p.name)).join(", ")} ${hybrid.length === 1 ? "is a hybrid" : "are hybrids"} of classical optimization and a language model and ${hybrid.length === 1 ? "is" : "are"} counted under ${esc(hybrid[0].mechanism)}.`);
+  if (hybrid.length) notes.push(`${hybrid.map(p => esc(p.name)).join(", ")} ${hybrid.length === 1 ? "is a hybrid, with a language model inside an algorithmic procedure, and is" : "are hybrids, with a language model inside an algorithmic procedure, and are"} counted under ${esc(hybrid[0].component)}.`);
   const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-  if (unassigned.length) notes.push(`${words[unassigned.length] || unassigned.length} visual analytics ${unassigned.length === 1 ? "tool has" : "tools have"} no mechanism in this scheme and ${unassigned.length === 1 ? "appears" : "appear"} only in the totals.`);
+  if (unassigned.length) notes.push(`${words[unassigned.length] || unassigned.length} visual analytics ${unassigned.length === 1 ? "tool has" : "tools have"} no decision component in this scheme and ${unassigned.length === 1 ? "appears" : "appear"} only in the totals.`);
   const ramp = [1, 2, 3, 4, 5, 6].map(i => `<span style="background:var(--seq-${i})"></span>`).join("");
   return `
   <section class="block" id="coverage" aria-labelledby="cov-h">
     <div class="block-head">
       <h2 id="cov-h">Where each line has been applied</h2>
-      <p>Method papers by primary problem family and primary mechanism. Classical automation reaches every family; agent work concentrates on prediction and on description and insight, and the reviewed corpus has none for structure discovery or generation. Select a cell to list its papers.</p>
+      <p>Method papers by primary problem family and primary decision component. Algorithmic automation reaches every family; agentic work concentrates on prediction and on description and insight, and the reviewed corpus has none for structure discovery. Select a cell to list its papers.</p>
     </div>
     <div class="matrix-wrap"><table class="matrix"><thead>${head1}${head2}</thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
     <div class="legend-row">
@@ -620,10 +622,10 @@ function renderCoverage() {
 function wireCoverage() {
   document.querySelectorAll(".cell").forEach(b => {
     const n = +b.dataset.n;
-    if (n) b.addEventListener("click", () => { setFilters({ role: "method", family: b.dataset.f, mechanism: b.dataset.m, line: "" }); jump("papers"); });
+    if (n) b.addEventListener("click", () => { setFilters({ role: "method", family: b.dataset.f, component: b.dataset.m, line: "" }); jump("papers"); });
     const show = e => {
-      const f = S.fam[b.dataset.f], m = S.mech[b.dataset.m];
-      tip(`<b>${esc(f.name)}</b><br>${esc(m.id)} ${esc(m.name)}<br>${n} ${n === 1 ? "paper" : "papers"}${n ? ". Select to list." : ""}`, b);
+      const f = S.fam[b.dataset.f], m = S.comp[b.dataset.m];
+      tip(`<b>${esc(f.name)}</b><br>${esc(LINE_LABEL[m.line])}, ${esc(m.id)} ${esc(m.name.toLowerCase())}<br>${n} ${n === 1 ? "paper" : "papers"}${n ? ". Select to list." : ""}`, b);
     };
     b.addEventListener("mouseenter", show);
     b.addEventListener("focus", show);
@@ -646,33 +648,35 @@ function tip(html, el) {
 }
 function hideTip() { $("tip").classList.remove("on"); }
 
-/* ------------------------------------------------ mechanisms */
-function renderMechanisms() {
+/* ------------------------------------------------ components */
+function renderComponents() {
   const A = S.data.attributes;
   const groups = [["feedback", "Feedback"], ["specification", "Specification"], ["data regime", "Data regime"]];
   const methods = S.data.papers.filter(p => p.role === "method" && p.status === "included");
-  const gHead = groups.map(([g, label]) => `<th colspan="${A.filter(a => a.group === g).length}" scope="colgroup"><span>${label}</span></th>`).join("");
-  const aHead = A.map(a => `<th scope="col" title="${esc(a.name)}"><abbr title="${esc(a.name)}">${esc(a.abbr)}</abbr></th>`).join("");
-  const sym = v => v === "R" ? '<span class="req" aria-label="must be favorable"></span>' : v === "H" ? '<span class="han" aria-label="handled when unfavorable"></span>' : '<span class="sr-only">no requirement</span>';
-  const rows = ["classical", "agent"].map(line => {
-    const ms = S.data.mechanisms.filter(m => m.line === line);
-    return `<tr class="line"><th colspan="${A.length + 2}" scope="rowgroup">${line === "classical" ? "Classical task-specific automation" : "Agent-based automation"}</th></tr>` +
-      ms.map(m => `<tr><th class="mname" scope="row"><small>${esc(m.id)}</small>${esc(m.name)}</th>${A.map(a => `<td>${sym(m[a.id])}</td>`).join("")}<td class="cnt">${methods.filter(p => p.mechanism === m.id).length}</td></tr>`).join("");
-  }).join("");
-  const defs = groups.map(([g, label]) => `<div><h3>${label}</h3><dl>${A.filter(a => a.group === g).map(a => `<dt>${esc(a.name)} (${esc(a.abbr)})</dt><dd>${esc(a.definition)}</dd>`).join("")}</dl></div>`).join("");
+  const al = S.data.components.filter(m => m.line === "algorithmic"), ag = S.data.components.filter(m => m.line === "agentic");
+  const cell = m => {
+    const n = methods.filter(p => p.component === m.id).length;
+    return `<td><span class="cid">${esc(m.id)}</span>${esc(m.description)}<br>${n ? `<button type="button" class="linkish comp-btn" data-c="${esc(m.id)}">${n} ${n === 1 ? "paper" : "papers"}</button>` : `<span class="fine">No paper in the corpus</span>`}</td>`;
+  };
+  const rows = al.map((m, i) => `<tr><th scope="row">${esc(m.name)}</th>${cell(m)}${cell(ag[i])}</tr>`).join("");
+  const defs = groups.map(([g, label]) => `<div><h3>${label}</h3><dl>${A.filter(a => a.group === g).map(a => `<dt>${esc(a.name)}</dt><dd>${esc(a.definition)}</dd>`).join("")}</dl></div>`).join("");
   return `
-  <section class="block" id="mechanisms" aria-labelledby="mech-h">
+  <section class="block" id="components" aria-labelledby="comp-h">
     <div class="block-head">
-      <h2 id="mech-h">Mechanisms and the task conditions they need</h2>
-      <p>Classical mechanisms require a closed space and a specified target. Agent mechanisms are built to handle open spaces and ambiguous requirements. Almost every mechanism in both lines requires verifiable feedback.</p>
+      <h2 id="comp-h">Five decision components in both lines</h2>
+      <p>Both lines are reviewed by the same five decisions. They differ in what produces each decision: a procedure fixed before execution, or a language model at run time. Algorithmic feedback ranks candidates with a score, whereas agentic feedback also locates what to change; algorithmic automation allocates budget across candidates, whereas most agentic systems treat the budget as a stopping condition.</p>
     </div>
-    <div class="fit-wrap"><table class="fit">
-      <thead><tr class="groups"><td></td>${gHead}<td></td></tr><tr><th scope="col" style="text-align:left">Mechanism</th>${aHead}<th scope="col" style="text-align:right">Papers</th></tr></thead>
+    <div class="comp-wrap"><table class="comp">
+      <thead><tr><th scope="col">Component</th><th scope="col">Algorithmic automation (Section 4)</th><th scope="col">Agentic automation (Section 5)</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-    <p class="fine" style="margin-top:12px"><span aria-hidden="true">● </span>the attribute must be favorable for the mechanism to work. <span aria-hidden="true">○ </span>the mechanism is designed to handle the attribute when it is unfavorable. Table 5 of the survey.</p>
+    <p class="fine" style="margin-top:12px;max-width:80ch">Counts use the primary component of each method paper. A system is a hybrid when a language model only replaces a component of an algorithmic procedure over a fixed candidate space.</p>
+    <div class="attr-intro"><h3>Task attributes</h3><p>Seven attributes describe a task and its evaluation setting. The survey reads the evidence through objective verifiability and search-space closedness; the other five moderate them.</p></div>
     <div class="attr-defs">${defs}</div>
   </section>`;
+}
+function wireComponents() {
+  document.querySelectorAll(".comp-btn").forEach(b => b.addEventListener("click", () => { setFilters({ role: "method", family: "", line: "", component: b.dataset.c }); jump("papers"); }));
 }
 
 /* ------------------------------------------------ papers */
@@ -687,7 +691,7 @@ function renderPapersShell() {
   };
   const roles = Object.keys(ROLE_LABEL).map(r => `<button type="button" data-role="${r}" aria-pressed="false">${ROLE_LABEL[r]}<span class="c">${counts[r]}</span></button>`).join("");
   const famOpts = FAMILY_ORDER.map(f => `<option value="${f}">${esc(S.fam[f].name)}</option>`).join("");
-  const mechOpts = ["classical", "agent"].map(l => `<optgroup label="${l === "classical" ? "Classical" : "Agent-based"}">${S.data.mechanisms.filter(m => m.line === l).map(m => `<option value="${m.id}">${esc(m.id)} ${esc(m.short)}</option>`).join("")}</optgroup>`).join("");
+  const compOpts = ["algorithmic", "agentic"].map(l => `<optgroup label="${LINE_LABEL[l]}">${S.data.components.filter(m => m.line === l).map(m => `<option value="${m.id}">${esc(m.id)} ${esc(m.name)}</option>`).join("")}</optgroup>`).join("");
   return `
   <section class="block" id="papers" aria-labelledby="pap-h">
     <div class="block-head">
@@ -699,8 +703,8 @@ function renderPapersShell() {
       <div class="filters">
         <label class="q">Search<input type="search" id="f-q" placeholder="Name, title, author, or summary" autocomplete="off"></label>
         <label>Primary family<select id="f-family"><option value="">All families</option>${famOpts}</select></label>
-        <label>Line<select id="f-line"><option value="">Both lines</option><option value="classical">Classical</option><option value="agent">Agent-based</option><option value="hybrid">Hybrid</option></select></label>
-        <label>Mechanism<select id="f-mechanism"><option value="">All mechanisms</option>${mechOpts}</select></label>
+        <label>Line<select id="f-line"><option value="">Both lines</option><option value="algorithmic">Algorithmic</option><option value="agentic">Agentic</option><option value="hybrid">Hybrid</option></select></label>
+        <label>Component<select id="f-component"><option value="">All components</option>${compOpts}</select></label>
         <label>Sort<select id="f-sort"><option value="year">Newest first</option><option value="old">Oldest first</option><option value="name">Name</option></select></label>
       </div>
       <div class="checks"><label><input type="checkbox" id="f-cited"> Cited in the survey text</label><label><input type="checkbox" id="f-new"> Added after the survey</label></div>
@@ -713,10 +717,10 @@ function renderPapersShell() {
 function wirePapers() {
   document.querySelectorAll(".roles button").forEach(b => b.addEventListener("click", () => setFilters({ role: b.dataset.role })));
   $("f-q").addEventListener("input", e => setFilters({ q: e.target.value }, false));
-  ["family", "line", "mechanism", "sort"].forEach(k => $("f-" + k).addEventListener("change", e => setFilters({ [k]: e.target.value })));
+  ["family", "line", "component", "sort"].forEach(k => $("f-" + k).addEventListener("change", e => setFilters({ [k]: e.target.value })));
   $("f-cited").addEventListener("change", e => setFilters({ cited: e.target.checked }));
   $("f-new").addEventListener("change", e => setFilters({ added: e.target.checked }));
-  $("f-clear").addEventListener("click", () => { $("f-q").value = ""; setFilters({ q: "", family: "", line: "", mechanism: "", cited: false, added: false }); });
+  $("f-clear").addEventListener("click", () => { $("f-q").value = ""; setFilters({ q: "", family: "", line: "", component: "", cited: false, added: false }); });
 }
 function setFilters(patch, syncInputs = true) {
   Object.assign(S.f, patch);
@@ -725,7 +729,7 @@ function setFilters(patch, syncInputs = true) {
     $("f-q").value = S.f.q;
     $("f-family").value = S.f.family;
     $("f-line").value = S.f.line;
-    $("f-mechanism").value = S.f.mechanism;
+    $("f-component").value = S.f.component;
     $("f-sort").value = S.f.sort;
     $("f-cited").checked = S.f.cited;
     $("f-new").checked = !!S.f.added;
@@ -733,7 +737,7 @@ function setFilters(patch, syncInputs = true) {
   document.querySelectorAll(".roles button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === S.f.role)));
   const methodish = S.f.role === "method" || S.f.role === "excluded";
   $("f-line").disabled = !methodish;
-  $("f-mechanism").disabled = !methodish;
+  $("f-component").disabled = !methodish;
   renderPaperList();
   writeUrl();
 }
@@ -743,7 +747,7 @@ function matches(p) {
   else if (p.role !== f.role || p.status !== "included") return false;
   if (f.family && p.family !== f.family) return false;
   if ((f.role === "method" || f.role === "excluded") && f.line && p.line !== f.line) return false;
-  if ((f.role === "method" || f.role === "excluded") && f.mechanism && p.mechanism !== f.mechanism) return false;
+  if ((f.role === "method" || f.role === "excluded") && f.component && p.component !== f.component) return false;
   if (f.cited && p.in_paper !== "yes") return false;
   if (f.added && (!p.added || p.added === "survey")) return false;
   if (f.q) {
@@ -753,19 +757,19 @@ function matches(p) {
   return true;
 }
 function paperItem(p) {
-  const mech = p.mechanism ? S.mech[p.mechanism] : null;
+  const comp = p.component ? S.comp[p.component] : null;
   const tags = [];
   if (p.family) tags.push(`<li class="fam" style="${fc(p.family)}">${esc(S.fam[p.family].name)}</li>`);
   split(p.family_secondary).forEach(f => tags.push(`<li class="fam sec" style="${fc(f)}" title="Secondary family">${esc(S.fam[f].name)}</li>`));
   if (p.line) tags.push(`<li>${esc(LINE_LABEL[p.line])}</li>`);
-  if (mech) tags.push(`<li>${esc(mech.id)} ${esc(mech.short)}</li>`);
+  if (comp) tags.push(`<li>${esc(comp.id)} ${esc(comp.name)}</li>`);
   if (p.modality) tags.push(`<li>${esc((S.data.modalities.find(m => m.id === p.modality) || {}).name || p.modality)}</li>`);
   if (p.status === "excluded") {
     const ex = S.data.exclusions.find(e => e.code === p.exclusion);
     tags.push(`<li>Excluded: ${esc(p.exclusion)} ${esc(ex ? ex.reason.toLowerCase() : "")}</li>`);
   }
   if (p.added && p.added !== "survey") tags.push(`<li class="new">Added after the survey, ${esc(p.added)}</li>`);
-  if (p.paper_sections) tags.push(`<li title="Sections of the survey that cite this record">Cited in ${esc(split(p.paper_sections).filter(s => s.includes(".")).slice(0, 4).join(", ") || split(p.paper_sections).join(", "))}</li>`);
+  if (p.paper_sections) { const ps = split(p.paper_sections); const shown = [...ps.filter(s => s.includes(".")), ...ps.filter(s => s.startsWith("Table"))].slice(0, 5); tags.push(`<li title="Sections and tables of the survey that cite this record">Cited in ${esc((shown.length ? shown : ps).join(", "))}</li>`); }
   const title = p.link ? `<a class="paper-title" href="${esc(p.link)}" rel="noopener">${esc(p.title)}</a>` : `<span class="paper-title">${esc(p.title)}</span>`;
   const code = p.code ? `<a class="paper-code" href="${esc(p.code)}" rel="noopener">Code</a>` : "";
   const who = [firstAuthor(p), [p.venue, p.year].filter(Boolean).join(" ")].filter(Boolean).join(", ");
@@ -785,7 +789,7 @@ function renderPaperList() {
   const noun = { method: "method papers", survey: "surveys", resource: "benchmarks and evaluation resources", background: "background references", excluded: "excluded candidates" }[S.f.role];
   const desc = [];
   if (S.f.family) desc.push(S.fam[S.f.family].name.toLowerCase());
-  if (S.f.mechanism) desc.push(`${S.f.mechanism} ${S.mech[S.f.mechanism].short.toLowerCase()}`);
+  if (S.f.component) desc.push(`${S.f.component} ${S.comp[S.f.component].name.toLowerCase()}`);
   if (S.f.line) desc.push(LINE_LABEL[S.f.line].toLowerCase());
   $("result-count").innerHTML = `Showing <b>${list.length}</b> of ${total} ${noun}${desc.length ? ` (${esc(desc.join(", "))})` : ""}.`;
   $("paper-list").innerHTML = list.length ? list.slice(0, S.shown).map(paperItem).join("") : `<li class="empty">No records match these filters. Clear a filter or search for a different term.</li>`;
@@ -800,12 +804,12 @@ function writeUrl() {
     if (v) q.set(k, v === true ? "1" : v);
   }
   const s = q.toString();
-  history.replaceState(null, "", s ? `?${s}${location.hash}` : location.pathname + location.hash);
+  try { history.replaceState(null, "", s ? `?${s}${location.hash}` : location.pathname + location.hash); } catch (e) {}
 }
 function readUrl() {
   const q = new URLSearchParams(location.search);
   const p = {};
-  for (const k of ["role", "q", "family", "line", "mechanism", "sort"]) if (q.get(k)) p[k] = q.get(k);
+  for (const k of ["role", "q", "family", "line", "component", "sort"]) if (q.get(k)) p[k] = q.get(k);
   if (q.get("cited")) p.cited = true;
   if (q.get("added")) p.added = true;
   return p;
@@ -817,36 +821,46 @@ function jump(id) {
 }
 
 /* ------------------------------------------------ evidence */
+function chips(codes) {
+  const list = split(codes);
+  if (!list.length) return '<span class="chip none">None</span>';
+  return `<span class="chips">${list.map(c => { const k = S.data.checks.find(x => x.code === c); return `<span class="chip" title="${esc(k ? "Not met: " + k.check : c)}">${esc(c)}</span>`; }).join("")}</span>`;
+}
 function renderEvidence() {
-  const R = S.data.results;
-  const main = R.filter(r => r.result_type !== "operating point");
-  const rows = main.map((r, i) => {
-    const first = i === 0 || main[i - 1].family !== r.family;
+  const E = S.data.evidence;
+  let body = "";
+  let prev = "";
+  E.forEach(r => {
+    if (r.scenario_id !== prev) {
+      body += `<tr class="scen" style="${fc(r.family)}"><th colspan="6" scope="rowgroup"><i aria-hidden="true"></i>${esc(S.fam[r.family].name)}: ${esc(r.scenario)}<span>${esc(r.feedback_and_space)}</span></th></tr>`;
+      prev = r.scenario_id;
+    }
     const src = S.byKey[r.source];
-    const comp = r.comparator ? `${esc(r.method)} versus ${esc(r.comparator)}` : esc(r.method);
-    const val = r.comparator_value ? `${esc(r.method_value)} versus ${esc(r.comparator_value)}` : esc(r.method_value);
-    const cite = src ? (src.link ? `<a href="${esc(src.link)}" rel="noopener">${esc(firstAuthor(src))} ${esc(src.year)}</a>` : `${esc(firstAuthor(src))} ${esc(src.year)}`) : "";
-    return `<div class="ev-row" style="${fc(r.family)}">
-      <div class="fam">${first ? `<i aria-hidden="true"></i>${esc(S.fam[r.family].name)}` : `<span class="sr-only">${esc(S.fam[r.family].name)}</span>`}</div>
-      <div><span class="k">Comparison and setting</span>${comp}. ${esc(r.setting)}.${r.budget && r.budget !== "Not reported" ? ` Budget ${esc(r.budget.charAt(0).toLowerCase() + r.budget.slice(1))}.` : ""} <span class="fine">${cite}</span></div>
-      <div><span class="k">Reported result</span><span class="val">${val}</span><div class="note">${esc(r.metric)}, ${esc(r.direction)} is better${r.note ? `. ${esc(r.note)}` : ""}</div></div>
-      <div><span class="k">Evaluation level</span>${esc(r.evaluation_level)}${r.cross_line === "yes" ? '<div class="note"><b>Compares the two lines directly.</b></div>' : ""}</div>
-    </div>`;
-  }).join("");
+    const name = src && src.link ? `<a href="${esc(src.link)}" rel="noopener">${esc(r.method)}</a>` : esc(r.method);
+    body += `<tr><td class="m">${name}</td><td>${esc(LINE_LABEL[r.line])}</td><td class="adv">${esc(r.shown_advantage)}</td><td>${esc(r.cost)}</td><td>${esc(r.main_caveat)}</td><td>${chips(r.unmet_checks)}</td></tr>`;
+  });
+  const legend = S.data.checks.map(c => `<span><b>${esc(c.code)}</b> ${esc(c.check.charAt(0).toLowerCase() + c.check.slice(1))}</span>`).join("");
+  const scen = new Set(E.map(r => r.scenario_id)).size;
   return `
   <section class="block" id="evidence" aria-labelledby="ev-h">
     <div class="block-head">
-      <h2 id="ev-h">What the comparisons show</h2>
-      <p>One representative comparison per family, each in its original setting. Only the prediction entry compares the two lines directly, and its budgets are not matched. Rows are not comparable with each other and do not form a ranking.</p>
+      <h2 id="ev-h">What the evidence shows, by scenario</h2>
+      <p>${E.length} representative results in ${scen} scenarios. Start from a task to see which methods have evidence for it. Each result is read within the study that reports it, so rows are not comparable across studies and do not form a ranking.</p>
     </div>
-    <div class="ev-head" aria-hidden="true"><span>Family</span><span>Comparison and setting</span><span>Reported result</span><span>Evaluation level</span></div>
-    <div class="ev">${rows}</div>
+    <ul class="takeaways">
+      <li><b>Fixed space, computable metric</b>The strongest algorithmic optimizer is the baseline to beat, as in tabular prediction and tuning under a fixed budget; agents have at best matched it.</li>
+      <li><b>Target labels missing</b>In outlier and clustering selection, algorithmic selection that transfers experience from earlier datasets is the only option with reported evidence.</li>
+      <li><b>Open request</b>In cleaning for a stated purpose or answering questions over data, only agents have been evaluated, mostly against a model answering directly.</li>
+    </ul>
+    <div class="evtable-wrap"><table class="evt"><thead><tr><th scope="col">Method</th><th scope="col">Line</th><th scope="col">Shown advantage</th><th scope="col">Cost</th><th scope="col">Main caveat</th><th scope="col">Unmet checks</th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="checks-legend">${legend}</div>
+    <p class="fine" style="margin-top:8px;max-width:80ch">Costs are per task, dataset, competition, or run as reported; USD amounts are language-model API costs only. Lower is better for MAE, PEHE, and bits per byte (bpb).</p>
     ${renderOperatingPoints()}
   </section>`;
 }
 function renderOperatingPoints() {
-  const pts = S.data.results.filter(r => r.result_type === "operating point").map(r => ({
-    name: r.method, hours: (r.budget.match(/\d+/) || [""])[0], q: parseFloat(r.method_value), cost: parseFloat(r.cost_usd), r,
+  const pts = S.data.operating_points.map(r => ({
+    name: r.system, hours: (r.time_limit.match(/\d+/) || [""])[0], q: parseFloat(r.medal_rate), cost: parseFloat(r.api_cost_usd), r,
   }));
   if (!pts.length) return "";
   const src = S.byKey[pts[0].r.source];
@@ -872,8 +886,8 @@ function renderOperatingPoints() {
   <div class="op">
     <div>
       <h3>Quality and cost can rank systems differently</h3>
-      <p>In the MARS study, all systems were rerun with the same backbone in one environment, and medal rates and API costs are means over three runs. A common time limit does not imply a common inference cost: each configuration is an operating point, not a position in a single ranking.</p>
-      <p class="fine">Source: ${src && src.link ? `<a href="${esc(src.link)}" rel="noopener">${esc(firstAuthor(src))} ${esc(src.year)}</a>` : esc(firstAuthor(src) + " " + (src ? src.year : ""))}, as reported in Section 6.2 of the survey.</p>
+      <p>In the MARS study under a 24-hour limit, medal rate and mean API cost rise together across AIDE, AIRA-dojo, and MARS. With a 4-hour limit, MARS reaches a higher medal rate than both baselines at lower cost. A shared time limit does not fix inference cost: each configuration is an operating point, not a position in a ranking.</p>
+      <p class="fine">Source: ${src && src.link ? `<a href="${esc(src.link)}" rel="noopener">${esc(firstAuthor(src))} ${esc(src.year)}</a>` : esc(firstAuthor(src) + " " + (src ? src.year : ""))}, as discussed in Section 6.3 of the survey.</p>
     </div>
     <figure class="chart" style="margin:0">
       <div class="chart-legend"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/></svg>24-hour limit</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/></svg>4-hour limit</span></div>
@@ -889,10 +903,10 @@ function renderOperatingPoints() {
   </div>`;
 }
 function wireChart() {
-  const pts = S.data.results.filter(r => r.result_type === "operating point");
+  const pts = S.data.operating_points;
   document.querySelectorAll(".pt-g").forEach(g => {
     const r = pts[+g.dataset.i];
-    const show = () => tip(`<b>${esc(r.method)}</b>, ${esc(r.budget.toLowerCase())}<br>Medal rate ${esc(r.method_value)}<br>Mean API cost ${esc(r.cost_usd)} USD${r.note ? `<br>${esc(r.note)}` : ""}`, g.querySelector(".pt"));
+    const show = () => tip(`<b>${esc(r.system)}</b>, ${esc(r.time_limit)}<br>Medal rate ${esc(r.medal_rate)}<br>Mean API cost ${esc(r.api_cost_usd)} USD${r.note ? `<br>${esc(r.note)}` : ""}`, g.querySelector(".pt"));
     g.addEventListener("mouseenter", show); g.addEventListener("focus", show);
     g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip);
   });
@@ -910,12 +924,12 @@ function renderResources() {
     return `<div class="group"><div><h3>${esc(g.label)}</h3><p>Evaluates ${esc(g.decisions_evaluated.charAt(0).toLowerCase() + g.decisions_evaluated.slice(1))}.</p><p>Scored by ${esc(g.scoring_basis.charAt(0).toLowerCase() + g.scoring_basis.slice(1))}.</p><div class="fams-inline">${fams}</div></div><ul>${items}</ul></div>`;
   }).join("");
   const rest = S.data.papers.filter(p => p.role === "resource" && !used.has(p.citekey)).sort((a, b) => a.year.localeCompare(b.year));
-  const restHtml = rest.length ? `<div class="group"><div><h3>Other evaluation resources</h3><p>Benchmarks, platforms, and judging protocols discussed in Section 7.</p></div><ul>${rest.map(p => `<li>${refLink(p, `${p.name} (${p.year})`)}<span class="s">${esc(p.summary)}</span></li>`).join("")}</ul></div>` : "";
+  const restHtml = rest.length ? `<div class="group"><div><h3>Other evaluation resources</h3><p>Benchmarks, platforms, and judging protocols in the corpus.</p></div><ul>${rest.map(p => `<li>${refLink(p, `${p.name} (${p.year})`)}<span class="s">${esc(p.summary)}</span></li>`).join("")}</ul></div>` : "";
   return `
   <section class="block" id="resources" aria-labelledby="res-h">
     <div class="block-head">
       <h2 id="res-h">Benchmarks, grouped by the decisions they evaluate</h2>
-      <p>A benchmark fixes what counts as a good answer. Classical benchmarks score configuration choices under a fixed target and budget; agent benchmarks also score code, analysis answers, and discovered hypotheses.</p>
+      <p>A benchmark fixes what counts as a good answer. AutoML benchmarks score configuration choices under a fixed target and budget; interactive and analysis benchmarks also score code, analysis answers, and discovered hypotheses.</p>
     </div>
     <div class="groups">${groups}${restHtml}</div>
   </section>`;
@@ -938,7 +952,7 @@ function renderSurveys() {
       <p>Earlier surveys organize the field by workflow stage, system design, or autonomy level. None compares the two lines at the level of reported results across problem families.</p>
     </div>
     <div class="svtable-wrap"><table class="sv"><thead><tr><th scope="col">Survey</th><th scope="col">Organizing axis</th><th scope="col">Problem families</th><th scope="col">Method lines</th><th scope="col">Result-level synthesis</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="fine" style="margin-top:10px;max-width:80ch">Result-level synthesis means that reported performance is compared across methods or systems. Not used means that problem families are not the organizing axis; it does not mean that the tasks are absent. Table 1 of the survey.</p>
+    <p class="fine" style="margin-top:10px;max-width:80ch">Result-level synthesis means that reported performance is compared across methods or systems. Not used means that problem families are not the organizing axis; it does not mean that the tasks are absent.</p>
     ${others.length ? `<p class="fine" style="margin-top:14px">Other surveys in the corpus: ${others.map(p => refLink(p, `${firstAuthor(p)} ${p.year}`)).join(", ")}. Browse all under <button class="linkish" type="button" id="see-surveys">Papers, Surveys</button>.</p>` : ""}
   </section>`;
 }
@@ -947,13 +961,15 @@ function renderSurveys() {
 function renderData() {
   const m = S.data.meta;
   const authors = (m.authors && m.authors.length) ? m.authors.join(" and ") : "Authors to be announced";
-  const bib = `@article{survey,\n  title   = {${m.title} ${m.subtitle || ""}},\n  author  = {${authors}},\n  journal = {arXiv preprint${m.arxiv_id ? " arXiv:" + m.arxiv_id : ""}},\n  year    = {${(m.data_snapshot || "").slice(0, 4)}}\n}`;
+  const full = m.subtitle ? (/[?!:.]$/.test(m.title) ? `${m.title} ${m.subtitle}` : `${m.title}: ${m.subtitle}`) : m.title;
+  const bib = `@article{survey,\n  title   = {${full}},\n  author  = {${authors}},\n  journal = {arXiv preprint${m.arxiv_id ? " arXiv:" + m.arxiv_id : ""}},\n  year    = {${(m.data_snapshot || "").slice(0, 4)}}\n}`;
   const files = [
-    ["data/papers.csv", "All records with role, status, metadata, line, mechanism, families, modality, and summary"],
-    ["data/results.csv", "Result records from Section 6 with setting, budget, cost, and evaluation level"],
-    ["data/survey_table.csv", "Table 1, related surveys"],
-    ["data/resource_groups.csv", "Table 6, evaluation resources"],
-    ["data/vocab/mechanisms.csv", "Mechanisms with the attribute fit of Table 5"],
+    ["data/papers.csv", "All records with role, status, metadata, line, decision component, families, modality, and summary"],
+    ["data/evidence.csv", "The evidence table of Section 6, by scenario, with shown advantage, cost, caveat, and unmet checks"],
+    ["data/operating_points.csv", "Quality and cost operating points of Section 6.3"],
+    ["data/survey_table.csv", "Related surveys compared in Section 1"],
+    ["data/resource_groups.csv", "Evaluation resources grouped by the decisions they evaluate"],
+    ["data/vocab/components.csv", "The five decision components of each line"],
     ["data/references.bib", "BibTeX entries for every record, with identifiers"],
     ["PROTOCOL.md", "Scope, screening codes, coding rules, and field reference"],
   ];
@@ -987,7 +1003,7 @@ async function boot() {
   }
   S.data = data;
   data.families.forEach(f => { S.fam[f.id] = f; });
-  data.mechanisms.forEach(m => { S.mech[m.id] = m; });
+  data.components.forEach(m => { S.comp[m.id] = m; });
   data.papers.forEach(p => { S.byKey[p.citekey] = p; });
 
   const m = data.meta;
@@ -1000,12 +1016,13 @@ async function boot() {
 
   renderPicker();
   selectFamily(S.current);
-  $("app").innerHTML = renderCoverage() + renderMechanisms() + renderPapersShell() + renderEvidence() + renderResources() + renderSurveys() + renderData();
+  $("app").innerHTML = renderCoverage() + renderComponents() + renderPapersShell() + renderEvidence() + renderResources() + renderSurveys() + renderData();
   wireCoverage();
+  wireComponents();
   wirePapers();
   wireChart();
   const sv = $("see-surveys");
-  if (sv) sv.addEventListener("click", () => { setFilters({ role: "survey", family: "", line: "", mechanism: "" }); jump("papers"); });
+  if (sv) sv.addEventListener("click", () => { setFilters({ role: "survey", family: "", line: "", component: "" }); jump("papers"); });
   $("copy-bib").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($("bib").textContent); $("copy-bib").textContent = "Copied"; }
     catch (e) { $("copy-bib").textContent = "Select the text above to copy"; }

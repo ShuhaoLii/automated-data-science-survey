@@ -12,7 +12,7 @@ DOCS = ROOT / "docs"
 
 PAPER_FIELDS = [
     "citekey", "role", "status", "exclusion", "name", "title", "authors",
-    "year", "venue", "doi", "arxiv", "url", "code", "line", "mechanism", "family",
+    "year", "venue", "doi", "arxiv", "url", "code", "line", "component", "family",
     "family_secondary", "modality", "summary", "in_paper", "paper_sections", "added",
 ]
 ROLES = ["method", "survey", "resource", "background"]

@@ -1,6 +1,6 @@
 {
-  "title": "Which Automation Fits Which Data Science Problem?",
-  "subtitle": "A Unified Survey of Automated Data Science",
+  "title": "Know the Problem, Then Automate",
+  "subtitle": "A Comprehensive Survey of Automated Data Science",
   "authors": [
     "Shuhao Li",
     "others"
@@ -11,6 +11,6 @@
   "repo_url": "https://github.com/ShuhaoLii/automated-data-science-survey",
   "site_url": "https://shuhaolii.github.io/automated-data-science-survey/",
   "literature_cutoff": "October 2026",
-  "version": "0.1.0",
-  "data_snapshot": "2026-10-24"
+  "version": "0.2.0",
+  "data_snapshot": "2026-12-01"
 }

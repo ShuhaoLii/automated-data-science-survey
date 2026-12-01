@@ -1,0 +1,11 @@
+id,line,component,name,description
+4.1,algorithmic,space,Candidate space,"Fixes which choices the system may make: configurations of one model family, algorithms with hyperparameters, pipelines, or architectures, built from predefined operators and composition rules."
+4.2,algorithmic,policy,Search policy,"Decides which candidate to evaluate next, as in Bayesian optimization, tree-structured Parzen estimators, evolutionary search, or combined algorithm selection and hyperparameter optimization."
+4.3,algorithmic,budget,Budget allocation,"Allocates resources per candidate with learning-curve extrapolation, data subsets, multi-fidelity schedules, and cost or feasibility models."
+4.4,algorithmic,feedback,Selection feedback,"Computes a score per candidate from held-out data or a proxy, which ranks candidates; without labels it comes from learned surrogate validation or historical tasks."
+4.5,algorithmic,reuse,Experience reuse,"Transfers experience from historical tasks: meta-features, performance matrices, portfolios, and learned pipeline patterns that warm-start or restrict search."
+5.1,agentic,space,Candidate space,"Tools and generated programs; the effective space is set by the tools, the editable code, and the execution environment."
+5.2,agentic,policy,Search policy,Plans executable subgoals and searches trees or populations of solutions; the policy itself can be trained or rewritten.
+5.3,agentic,budget,Budget allocation,"Mostly a stopping condition such as a time, step, or API limit; a few systems price execution cost or move cost to development."
+5.4,agentic,feedback,Selection feedback,"Execution errors, metrics, requirement checks, and critiques that select candidates and also locate what to change."
+5.5,agentic,reuse,Experience reuse,"Retrieved cases, external implementations, distilled lessons, and cached skills reused within or across tasks."
